@@ -1,0 +1,27 @@
+---
+interface Props {
+  round: string;
+  label: string;
+  titleHtml: string;
+  headingId?: string;
+  labelStyle?: string;
+  roundStyle?: string;
+}
+const { round, label, titleHtml, headingId, labelStyle, roundStyle } = Astro.props;
+---
+
+<div class="sec-head">
+  <div>
+    <p class="label" style={labelStyle}>
+      <span class="r" style={roundStyle}>{round}</span> — {label}
+    </p>
+    <h2 class="h2" id={headingId} set:html={titleHtml} />
+  </div>
+  {
+    Astro.slots.has('side') && (
+      <div class="sec-head__side">
+        <slot name="side" />
+      </div>
+    )
+  }
+</div>

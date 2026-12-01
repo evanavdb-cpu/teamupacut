@@ -1,0 +1,84 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  /** When true, use H1 for the page title (about-us) */
+  asPage?: boolean;
+  pageTitle?: string;
+}
+const { asPage = false, pageTitle } = Astro.props;
+const years = new Date().getFullYear() - SITE.founded;
+---
+
+<section class="sec sec--black on-dark" id="since-1986" aria-labelledby={asPage ? 'about-h' : 'r5-h'}>
+  <div class="wrap">
+    {
+      asPage ? (
+        <p class="label"><span class="r">About</span> — The bulldog</p>
+      ) : (
+        <p class="label"><span class="r">R5</span> — The bulldog</p>
+      )
+    }
+    <div class="dog">
+      <div class="dog__year" aria-hidden="true">19</div>
+      <div class="dog__crest">
+        <svg class="dog__ring" viewBox="0 0 500 500" aria-hidden="true"
+          ><defs
+            ><path id="ring" d="M250,250 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"
+            ></path></defs
+          ><text
+            ><textPath href="#ring" textLength="1420"
+              >Upacut boxing & fitness · Keilor East · Est. 1986 · Johnny Sfyris ·</textPath
+            ></text
+          ></svg
+        >
+        <img
+          src="/crest.png"
+          width="512"
+          height="512"
+          alt="The Upacut bulldog crest: a bulldog in red gloves, Est. 86"
+          loading="lazy"
+        />
+      </div>
+      <div class="dog__year dog__year--r" aria-hidden="true">86</div>
+    </div>
+    {
+      asPage ? (
+        <h1 class="h2" id="about-h" style="text-align:center;margin-top:48px">
+          {pageTitle ?? 'Upacut: boxing in Keilor East since 1986'}
+        </h1>
+      ) : (
+        <h2 class="h2" id="r5-h" style="text-align:center;margin-top:48px">Since 1986.</h2>
+      )
+    }
+    <div class:list={['dog__story', !SITE.johnnyQuote && 'dog__story--2']}>
+      <div>
+        <h3>The founder</h3>
+        <p>
+          John “Johnny” Sfyris started Upacut in 1986. <span data-years>{years}</span> years later
+          the bulldog he put on the crest still hangs over the ring.
+        </p>
+      </div>
+      <div>
+        <h3>The room</h3>
+        <p>
+          A full-size ring, rows of red Upacut bags, and space for a whole class to work at once.
+          Unit 7/22 Disney Ave, Keilor East.
+        </p>
+      </div>
+      {
+        SITE.johnnyQuote ? (
+          <div>
+            <h3>In his words</h3>
+            <p>{SITE.johnnyQuote}</p>
+          </div>
+        ) : null
+      }
+    </div>
+    <div class="years">
+      <span>1986</span>
+      <span class="years__bar" aria-hidden="true"></span>
+      <span><span data-years>{years}</span> years</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { VF } from '../data/site';
+import IconArrow from './IconArrow.astro';
+
+interface Props {
+  loc?: string;
+}
+const { loc = 'bell' } = Astro.props;
+---
+
+<a
+  class="bell"
+  href={VF.classes}
+  data-ga="book_click"
+  data-loc={loc}
+  aria-label="Book the next class"
+>
+  <span class="bell__label"
+    ><span>Next class · Group Boxing</span><span>All levels</span></span
+  >
+  <span class="bell__when" data-next-when>Mon–Thu evenings · Sat 9 am</span>
+  <span class="bell__clock"
+    ><span data-next-clock>—:—:—</span><small data-next-clock-label>until the bell</small></span
+  >
+  <span class="bell__go">Book this class <IconArrow /></span>
+</a>

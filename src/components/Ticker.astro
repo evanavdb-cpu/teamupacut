@@ -1,0 +1,22 @@
+---
+const items = [
+  'Group boxing',
+  'All levels',
+  '60 minutes',
+  'Walk-in $20',
+  'Free parking',
+  'Keilor East',
+  'Niddrie',
+  'Airport West',
+  'Essendon',
+  'Avondale Heights',
+  'Est. 1986',
+];
+const doubled = [...items, ...items];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {doubled.map((t) => <span>{t}</span>)}
+  </div>
+</div>

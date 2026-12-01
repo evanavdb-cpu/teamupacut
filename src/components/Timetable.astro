@@ -1,0 +1,42 @@
+---
+import { WEEK } from '../data/timetable';
+import { VF } from '../data/site';
+
+interface Props {
+  /** When true, wrap in a list only (caller owns section chrome) */
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+---
+
+<ol class="tt" aria-label="Weekly class timetable">
+  {
+    WEEK.map((row) =>
+      'rest' in row && row.rest ? (
+        <li class="rest" data-rest={row.d}>
+          <span class="day">{row.label}</span>
+          <span class="time">—</span>
+          <span class="what"><b>Rest day</b><span>No classes</span></span>
+          <span class="tag"></span>
+          <span></span>
+        </li>
+      ) : (
+        <li data-day={row.d}>
+          <span class="day">{row.label}</span>
+          <span class="time">{row.timeLabel}</span>
+          <span class="what"><b>Group Boxing</b><span>All levels · 60 min · coached</span></span>
+          <span class="tag">Next up</span>
+          <a
+            class="btn btn--sm btn--ghost tt-btn"
+            href={VF.classes}
+            data-ga="book_click"
+            data-loc={`tt-${row.label}`}
+            aria-label={`Book ${row.label} ${row.timeLabel} Group Boxing`}>Book</a
+          >
+        </li>
+      ),
+    )
+  }
+</ol>
+
+{bare ? null : null}

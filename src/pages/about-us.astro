@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bulldog from '../components/Bulldog.astro';
+import Gallery from '../components/Gallery.astro';
+---
+
+<BaseLayout
+  title="About Upacut Boxing & Fitness | Keilor East Since 1986"
+  description="Upacut Boxing & Fitness has coached group boxing in Keilor East since 1986, founded by John “Johnny” Sfyris. Full-size ring, red bags, one room."
+  path="/about-us"
+>
+  <main id="main">
+    <div style="padding-top:76px">
+      <Bulldog asPage pageTitle="Upacut: boxing in Keilor East since 1986" />
+    </div>
+    <Gallery />
+  </main>
+</BaseLayout>

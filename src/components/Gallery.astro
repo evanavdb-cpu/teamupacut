@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import crew from '../assets/images/crew.jpg';
+import classRing from '../assets/images/class-ring.jpg';
+import redBags from '../assets/images/red-bags.jpg';
+import heroRing from '../assets/images/hero-ring.jpg';
+import bagWork from '../assets/images/bag-work.jpg';
+---
+
+<section class="sec sec--black on-dark" style="padding-top:0" aria-label="Photos from Upacut">
+  <div class="wrap">
+    <div class="gallery">
+      <figure class="g1">
+        <Picture
+          src={crew}
+          formats={['avif', 'webp']}
+          widths={[800, 1206]}
+          sizes="(max-width:640px) 100vw, 60vw"
+          width={1206}
+          height={857}
+          alt="A big group of Upacut members together on the gym floor after a session"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>The crew</figcaption>
+      </figure>
+      <figure class="g2">
+        <Picture
+          src={classRing}
+          formats={['avif', 'webp']}
+          widths={[800, 1200]}
+          sizes="(max-width:640px) 50vw, 40vw"
+          width={1200}
+          height={776}
+          alt="A coach holding pads for members beside the ring"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>On the pads</figcaption>
+      </figure>
+      <figure class="g3">
+        <Picture
+          src={redBags}
+          formats={['avif', 'webp']}
+          widths={[800, 1200]}
+          sizes="(max-width:640px) 50vw, 40vw"
+          width={1200}
+          height={1600}
+          alt="A row of red Upacut heavy bags, each printed with the bulldog crest"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>The bags</figcaption>
+      </figure>
+      <figure class="g4">
+        <Picture
+          src={heroRing}
+          formats={['avif', 'webp']}
+          widths={[800, 1308]}
+          sizes="(max-width:640px) 50vw, 33vw"
+          width={1308}
+          height={1202}
+          alt="The Upacut ring and crest wall"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>The ring</figcaption>
+      </figure>
+      <figure class="g5">
+        <Picture
+          src={bagWork}
+          formats={['avif', 'webp']}
+          widths={[800, 1200]}
+          sizes="25vw"
+          width={1200}
+          height={1247}
+          alt="A member in gloves working the heavy bag"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Bag work</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

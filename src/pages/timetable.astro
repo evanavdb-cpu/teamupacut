@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NextBell from '../components/NextBell.astro';
+import Timetable from '../components/Timetable.astro';
+import VibefamEmbed from '../components/VibefamEmbed.astro';
+---
+
+<BaseLayout
+  title="Boxing Classes Keilor East | Timetable & Booking | Upacut"
+  description="Upacut's weekly Group Boxing timetable: Mon 6 pm, Tue–Thu 5:30 pm, Sat 9 am. 60-minute coached classes for all levels in Keilor East. Book and cancel online."
+  path="/timetable"
+>
+  <main id="main">
+    <section class="sec sec--black on-dark" style="padding-top:180px;padding-bottom:80px">
+      <div class="wrap">
+        <p class="label"><span class="r">Timetable</span> — Group Boxing · all levels · 60 min</p>
+        <h1 class="h2" style="margin-top:24px;font-size:clamp(64px,11vw,190px)"
+          >Boxing classes<br />in Keilor East.</h1
+        >
+        <div class="hero__row" style="margin-top:48px">
+          <p class="lede" style="color:#e2dfd8">
+            Book below in Vibefam. Cancel up to 1 hour before. Walk-in $20, memberships from $31.99 a
+            week.
+          </p>
+          <NextBell loc="tt-bell" />
+        </div>
+      </div>
+    </section>
+    <section class="sec sec--white" style="padding-top:80px">
+      <div class="wrap">
+        <VibefamEmbed kind="classes" id="book" height={1000} heightMobile={1150} />
+        <h2 class="h3" style="margin:96px 0 24px">The regular week</h2>
+        <Timetable />
+      </div>
+    </section>
+  </main>
+</BaseLayout>

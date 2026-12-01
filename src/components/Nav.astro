@@ -1,0 +1,30 @@
+---
+import { SITE } from '../data/site';
+import IconArrow from './IconArrow.astro';
+---
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Upacut Boxing & Fitness, home">
+      <img src="/crest-192.png" width="44" height="44" alt="" />
+      <span><b>UPACUT</b><small>BOXING & FITNESS · EST. 1986</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/timetable">Timetable</a></li>
+        <li><a href="/memberships-pricing">Memberships</a></li>
+        <li><a href="/#first-class">First class</a></li>
+        <li><a href="/about-us">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tel" href={SITE.phoneTel} data-ga="call_click" data-loc="nav"
+      ><span class="ph">{SITE.phoneDisplay}</span></a
+    >
+    <a class="btn btn--sm" href="/timetable#book" data-ga="book_click" data-loc="nav">
+      Book a class <IconArrow />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top">Menu</button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
