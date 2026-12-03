@@ -8,7 +8,7 @@ v4 is the free-rein direction. v2 (Heritage) leaned on sepia and boxing history;
 - **Headline / H1:** Boxing. Keilor East. (two lines, "Keilor East" on line two; red square on the final full stop only)
 - **Kicker above it:** Upacut Boxing & Fitness · Since 1986.
 - **Secondary coach line (social/captions only):** "Hands up." Never as a headline.
-- **Proof line:** Coached group boxing for every level. Sixty minutes, five days a week, one room under the bulldog. Walk in for $20.
+- **Proof line:** More than a gym. A community built through boxing, discipline, and resilience in the heart of Keilor East.
 - **The bulldog:** the crest is the hero character. It's on the wall above the ring, on every bag and in the footer. It's how we tell the 1986 story without making the site a museum.
 
 ## 2. Signature devices (what makes v4 recognisable)
