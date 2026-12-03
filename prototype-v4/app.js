@@ -125,7 +125,7 @@
         if (place.userRatingCount) rv.querySelector("[data-rv-count]").textContent = place.userRatingCount;
         if (place.googleMapsURI) rv.querySelector("[data-rv-maps]").href = place.googleMapsURI;
         const top = (place.reviews || []).filter(r => r.text)
-          .sort((a, b) => (b.rating - a.rating) || ((b.publishTime || 0) - (a.publishTime || 0))).slice(0, 3);
+          .sort((a, b) => (b.rating - a.rating) || ((b.publishTime || 0) - (a.publishTime || 0))).slice(0, 4);
         if (!top.length) return;
         const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
         const list = rv.querySelector("[data-rv-list]");

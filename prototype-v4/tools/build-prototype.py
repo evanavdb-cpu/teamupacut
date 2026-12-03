@@ -13,10 +13,11 @@ APP_ANDROID=""  # Vibefam app: Google Play URL (badge hidden while empty)
 PLACES_KEY=""
 PLACE_ID=""  # optional; found by name search when empty
 # Hand-picked Google reviews, word for word (shown while PLACES_KEY is empty).
-REVIEWS=[
- ("The local Explorer","https://www.google.com/maps/contrib/114665057037433798004/reviews","Really good boxing and fitness gym with a welcoming and energetic atmosphere. Looks like a great place to train, whether you’re into boxing or just looking to improve your fitness. Definitely seems like a solid local gym."),
- ("Tracie Trey","https://www.google.com/maps/contrib/115532671907673852745/reviews","Great vibe, excellent work out!"),
- ("David Pettenon","https://www.google.com/maps/contrib/109704694040117439509/reviews","Great\nGreat\nGreat"),
+REVIEWS=[  # (name, profile URL or "", text, source label)
+ ("The local Explorer","https://www.google.com/maps/contrib/114665057037433798004/reviews","Really good boxing and fitness gym with a welcoming and energetic atmosphere. Looks like a great place to train, whether you\u2019re into boxing or just looking to improve your fitness. Definitely seems like a solid local gym.","Google review"),
+ ("Tracie Trey","https://www.google.com/maps/contrib/115532671907673852745/reviews","Great vibe, excellent work out!","Google review"),
+ ("Laura Di Lizia","","An awesome class with awesome people","Recommends Upacut"),
+ ("Chris Gray","","Great environment! Johnny and the team are very welcoming! Highly recommend.","Recommends Upacut"),
 ]
 FAQ=[
  ("Do I need boxing experience?","No. Group Boxing is coached for all levels, and beginners train in the same room as everyone else. Your coach shows you what to do from the first bell."),
@@ -153,7 +154,8 @@ def price_table():
 
 def reviews_html():
     from html import escape
-    return "\n".join(f'<figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><blockquote class="rv-text">{escape(t)}</blockquote><footer class="rv-by"><div><a class="rv-name" href="{u}" target="_blank" rel="noopener">{escape(n)}</a><span class="label muted">Google review</span></div></footer></figure>' for n,u,t in REVIEWS)
+    def who(n,u): return f'<a class="rv-name" href="{u}" target="_blank" rel="noopener">{escape(n)}</a>' if u else f'<span class="rv-name">{escape(n)}</span>'
+    return "\n".join(f'<figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">\u201c</span><blockquote class="rv-text">{escape(t)}</blockquote><footer class="rv-by"><div>{who(n,u)}<span class="label muted">{escape(src)}</span></div></footer></figure>' for n,u,t,src in REVIEWS)
 def app_links():
     links=[(u,l,k) for u,l,k in ((APP_IOS,"App Store","ios"),(APP_ANDROID,"Google Play","android")) if u]
     if not links: return ""

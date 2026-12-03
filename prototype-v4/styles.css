@@ -234,7 +234,7 @@ button{font:inherit;color:inherit}
 .rating{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center}
 .rating .big{font:900 150px/.8 var(--display);font-stretch:62%}
 .stars{color:var(--red);font-size:26px;letter-spacing:4px}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s6)}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s6)}
 .quote{border-top:2px solid var(--black);padding-top:var(--s3)}
 .quote .q-mark{font:900 80px/.6 var(--display);color:var(--red);display:block;height:40px}
 .quote .skel{height:12px;background:#e2ded5;margin:10px 0}
