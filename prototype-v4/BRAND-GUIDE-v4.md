@@ -83,4 +83,4 @@ Like a good coach between rounds: short, direct, warm. Facts first.
 - Captions: "Today 5:30 pm. Hands up." · "Never boxed? Good. Walk in for $20." · "The bulldog's been watching since 1986."
 
 ## 12. Placeholders to confirm
-[FACEBOOK URL] · Vibefam app store links · membership billing, terms and cancellation · Google rating and review count at launch · real reviews (word for word, with permission) · whether a free first class exists in Vibefam (not mentioned anywhere until confirmed).
+[FACEBOOK URL] · Vibefam app store links · membership billing, terms and cancellation · Google Places browser key (live rating + top reviews in R6) · whether a free first class exists in Vibefam (not mentioned anywhere until confirmed).

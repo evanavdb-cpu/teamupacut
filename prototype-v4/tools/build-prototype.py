@@ -8,6 +8,10 @@ PHONE="0430 306 707"
 EMAIL="info@teamupacut.com"
 APP_IOS=""  # Vibefam app: App Store URL (badge hidden while empty)
 APP_ANDROID=""  # Vibefam app: Google Play URL (badge hidden while empty)
+# Google reviews load live in the browser (Places API terms forbid storing them).
+# Browser key restricted to teamupacut.com referrers + Maps JavaScript API & Places API (New).
+PLACES_KEY=""
+PLACE_ID=""  # optional; found by name search when empty
 FAQ=[
  ("Do I need boxing experience?","No. Group Boxing is coached for all levels, and beginners train in the same room as everyone else. Your coach shows you what to do from the first bell."),
  ("What does it cost?","A walk-in class is $20. Memberships start at $31.99 a week (2× a week, 12 months). Unlimited is $41.99 a week on 12 months or $46.99 on 6 months."),
@@ -305,17 +309,18 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
   </div>
 </section>
 
-<section class="sec sec--bone" id="reviews" aria-labelledby="r6-h">
+<section class="sec sec--bone" id="reviews" aria-labelledby="r6-h" data-reviews data-key="{PLACES_KEY}" data-place="{PLACE_ID}">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="label"><span class="r">R6</span> — Reviews</p><h2 class="h2" id="r6-h">Ask the<br>regulars.</h2></div>
-      <div class="sec-head__side rating"><span class="big">4.9</span><div><div class="stars" aria-hidden="true">★★★★★</div><p class="label muted" style="margin-top:8px">Google · 12 reviews <span class="ph">[VERIFY at launch]</span></p><a class="textlink" href="{MAPS}" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">Read them on Google</a></div></div>
+      <div class="sec-head__side rating"><span class="big" data-rv-rating>4.9</span><div><div class="stars" aria-hidden="true">★★★★★</div><p class="label muted" style="margin-top:8px">Google · <span data-rv-count>13</span> reviews</p><a class="textlink" href="{MAPS}" data-rv-maps target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">Read them on Google</a></div></div>
     </div>
-    <div class="quotes">
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real Google review, word for word, with permission]</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real review]</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real review]</span></footer></figure>
+    <div class="quotes" data-rv-list aria-live="polite">
+      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div></figure>
+      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div></figure>
+      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div></figure>
     </div>
+    <p class="rv-attr" data-rv-attr hidden>Reviews from <span translate="no">Google Maps</span></p>
   </div>
 </section>
 

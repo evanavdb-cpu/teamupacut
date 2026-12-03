@@ -240,6 +240,14 @@ button{font:inherit;color:inherit}
 .quote .skel{height:12px;background:#e2ded5;margin:10px 0}
 .quote .skel:nth-child(3){width:92%}.quote .skel:nth-child(4){width:78%}
 .quote footer{margin-top:var(--s3)}
+.rv-stars{font-size:18px;letter-spacing:3px;margin-bottom:12px}
+.rv-text{margin:0;font-size:17px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.rv-by{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rv-by img{border-radius:50%;flex:none}
+.rv-by div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.rv-name{font-weight:700;color:inherit}
+.rv-src{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.rv-attr{margin-top:var(--s4);font:400 12px/1 Roboto,system-ui,sans-serif;color:#5e5e5e;white-space:nowrap}
 
 /* find us */
 .find{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:stretch}
