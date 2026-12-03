@@ -41,7 +41,7 @@ Two segmented controls (`<button aria-pressed>` in a `role="group"` with a label
 1. `/`: exactly the prototype order: Nav → Hero (kicker `<p>` "Upacut Boxing & Fitness · Since 1986", then the H1 "Boxing. Keilor East." on two lines (desktop) / three lines "Boxing. / Keilor / East." (mobile, no overflow at 320px), red square on the final full stop only, each line "jabs" in; proof line, Book a class + Memberships, NextBell card) → red Ticker → **R1 First class** (4 steps: Book, Park, Glove up, Box) → **R2 The class** (sticky selective-red photo + spec table) → **R3 Timetable** (static rows + classes embed) → **R4 Memberships** (red field: chooser, walk-in, price table, packages embed) → **R5 The bulldog / Since 1986** (crest ring, founder/room/quote) → Gallery → **R6 Reviews** → **R7 Find us** (address, facts, grayscale Google map) → **R8 FAQ** → Final red band → Footer → Mobile dock.
 2. `/timetable`: H1 "Boxing classes in Keilor East." (match `timetable.html`): black intro with NextBell, then the classes embed at `#book`, then the regular week rows.
 3. `/memberships-pricing`: H1 "Boxing memberships in Keilor East." on the red field (match `memberships-pricing.html`): chooser, price table, packages embed at `#buy`.
-4. `/about-us`: build in the R5 style: H1 "Upacut: boxing in Keilor East since 1986", crest ring, founder / room / Johnny quote placeholder, gallery, final band. Short and factual. Invent no history, dates or quotes.
+4. `/about-us`: build in the R5 style: H1 "Upacut: boxing in Keilor East since 1986", crest ring, gallery (no captions over photos), final band. No founder name, founder/room story blocks or Johnny quote on the page. Short and factual. Invent no history, dates or quotes.
 5. `/contact`: H1 "Contact Upacut Boxing & Fitness", the R7 Find us block (address, clickable phone/email, map, parking), class times, FAQ subset, final band.
 6. `/privacy-policy`: carry over the existing text from https://teamupacut.com/privacy-policy into a simple bone-background text page.
 7. `404`: black page, "Wrong corner." H1, red "Book a class" + "Go home" buttons.
@@ -49,12 +49,13 @@ Two segmented controls (`<button aria-pressed>` in a `role="group"` with a label
 - Nav links on the real site go to pages (`/timetable`, `/memberships-pricing`, `/about-us`, `/contact`); "First class" goes to `/#first-class`.
 
 ## Content (use exactly; anything in [BRACKETS] is a placeholder: keep it visibly marked with the `.ph` style and list it in LAUNCH-CHECKLIST.md)
-- Name: Upacut Boxing & Fitness. Address: Unit 7/22 Disney Ave, Keilor East VIC 3033. Founded 1986 by John "Johnny" Sfyris. Legal: Sfyris Enterprises Pty Ltd.
+- Name: Upacut Boxing & Fitness. Address: Unit 7/22 Disney Ave, Keilor East VIC 3033. Founded 1986 by John "Johnny" Sfyris. Legal: Sfyris Enterprises Pty Ltd (do not show the legal entity or founder name in the footer; footer line is "Keilor East's boxing gym, since 1986.").
 - Classes: Group Boxing, all levels, 60 min, coached. Mon 6:00–7:00 pm; Tue–Thu 5:30–6:30 pm; Sat 9:00–10:00 am. Fri and Sun rest days. (Matches Vibefam on 1 Dec 2026.)
 - Walk-in $20 (Vibefam "Casual Class": 1 credit, valid 1 week from purchase). Memberships per week as above. Billing/terms/cancellation: **[CONFIRM]**.
 - Cancel bookings up to 1 hour before. Free parking front and rear.
-- Phone **[OFFICIAL PHONE]** (the old site shows 0430 306 707 and Google shows 0438 005 556; use only the confirmed one, everywhere). Email **[OFFICIAL EMAIL]**. Instagram https://www.instagram.com/upacutboxing/. Facebook **[FACEBOOK URL]** (hide until supplied).
-- Gloves/wraps for first-timers: **[CONFIRM]**. Class format details (pads/bags/conditioning): **[CONFIRM]**.
+- Phone **0430 306 707** (`tel:+61430306707`, JSON-LD `+61 430 306 707`), everywhere. Email **info@teamupacut.com**. Instagram https://www.instagram.com/upacutboxing/. Facebook **[FACEBOOK URL]** (hide until supplied).
+- Gloves: first-timers can borrow a pair ("No gloves? Borrow a pair from us."). Class format: full-size ring, rows of heavy bags, pads, weighted equipment, strength and conditioning, cardio.
+- Vibefam app: App Store **[APP STORE URL]** and Google Play **[GOOGLE PLAY URL]** links in the footer ("Book in the Vibefam app"), hidden until supplied.
 - Reviews: Google 4.9 from 12 reviews **[VERIFY at launch]**. Review cards are placeholders. Use only real reviews, word for word, with permission. If none are supplied, ship the rating block + "Read them on Google" and hide the cards. Johnny quote: **[PLACEHOLDER]**, hidden if not supplied.
 - Never mention: free trial/free first class (until confirmed live in Vibefam), kids classes, personal training, women's-only classes, "no lock-in". Never use the phrase "old school". Avoid: elite, transform, beast mode, smash, no excuses, journey, grind, unleash.
 

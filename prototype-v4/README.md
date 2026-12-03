@@ -23,4 +23,4 @@ The free-rein direction for teamupacut.com: a black-and-white world where only U
 From this folder: `python3 -m http.server 8080`, then open http://localhost:8080 (the Vibefam iframes need http, not file://).
 
 ## Placeholders to fill before launch
-[OFFICIAL PHONE] · [OFFICIAL EMAIL] · [FACEBOOK URL] · membership billing/terms/cancellation · gloves & wraps for first-timers · class format · Google rating/review count (4.9 from 12, verify) · real reviews (word for word, with permission) · a short Johnny quote (with permission). Also check in Vibefam that the memberships are visible under "Recurring Packages" (on 1 Dec 2026 the public Packages tab only showed the $20 Casual Class).
+[FACEBOOK URL] · Vibefam app store links (`APP_IOS` / `APP_ANDROID` in `tools/build-prototype.py`) · membership billing/terms/cancellation · Google rating/review count (4.9 from 12, verify) · real reviews (word for word, with permission). Also check in Vibefam that the memberships are visible under "Recurring Packages" (on 1 Dec 2026 the public Packages tab only showed the $20 Casual Class).
