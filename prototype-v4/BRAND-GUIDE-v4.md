@@ -8,7 +8,7 @@ v4 is the free-rein direction. v2 (Heritage) leaned on sepia and boxing history;
 - **Headline / H1:** Boxing. Keilor East. (two lines, "Keilor East" on line two; red square on the final full stop only)
 - **Kicker above it:** Upacut Boxing & Fitness · Since 1986.
 - **Secondary coach line (social/captions only):** "Hands up." Never as a headline.
-- **Proof line:** Coached group boxing for every level. Sixty minutes, five days a week, one room under the bulldog. Walk in for $20.
+- **Proof line:** More than a gym. A community built through boxing, discipline, and resilience in the heart of Keilor East.
 - **The bulldog:** the crest is the hero character. It's on the wall above the ring, on every bag and in the footer. It's how we tell the 1986 story without making the site a museum.
 
 ## 2. Signature devices (what makes v4 recognisable)
@@ -46,7 +46,7 @@ Section rhythm (home): black hero → red ticker → bone → black → white �
 ## 5. Logo
 - The existing round bulldog crest (`assets/crest.png`, transparent outside the circle). Don't redraw, recolour, outline, stretch or crop. Get a vector made before print.
 - Web lockup: crest 44px + "UPACUT" in Archivo 900/62% + mono sub-line "BOXING & FITNESS · EST. 1986" (sub-line hidden under 640px).
-- Feature use: the crest at 300–520px inside a slowly rotating mono text ring ("UPACUT BOXING & FITNESS · KEILOR EAST · EST. 1986 · GROUP BOXING"), flanked by "19" (outlined) and "86" (solid). This is the R5 "bulldog" moment.
+- Feature use: the crest at 300–520px inside a slowly rotating mono text ring ("UPACUT BOXING & FITNESS · KEILOR EAST · EST. 1986 · LOCAL BOXING CLUB"), flanked by "19" (outlined) and "86" (solid). This is the R5 "bulldog" moment.
 - Watermark: crest at 7% opacity, greyscale, cropped by the membership result card only.
 
 ## 6. Photography
