@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FindUs from '../components/FindUs.astro';
+import FAQ from '../components/FAQ.astro';
+import { FAQ_CONTACT } from '../data/faq';
+import { classTimesFooter } from '../data/timetable';
+---
+
+<BaseLayout
+  title="Contact Upacut Boxing & Fitness | Keilor East"
+  description="Visit Upacut at Unit 7/22 Disney Ave, Keilor East. Free parking front and rear. Book a class online or get in touch."
+  path="/contact"
+  faqItems={FAQ_CONTACT}
+>
+  <main id="main">
+    <section class="sec sec--black on-dark" style="padding-top:180px;padding-bottom:48px">
+      <div class="wrap">
+        <p class="label"><span class="r">Contact</span> — Upacut Boxing & Fitness</p>
+        <h1 class="h2" style="margin-top:24px;font-size:clamp(48px,8vw,120px)"
+          >Contact Upacut<br />Boxing & Fitness</h1
+        >
+        <p class="lede" style="margin-top:24px;color:#e2dfd8;max-width:40ch">
+          Unit 7/22 Disney Ave, Keilor East VIC 3033. A few minutes from Niddrie, Airport West,
+          Essendon and Avondale Heights.
+        </p>
+      </div>
+    </section>
+    <FindUs showRound={false} headingId="contact-find" />
+    <section class="sec sec--bone" aria-labelledby="contact-times">
+      <div class="wrap">
+        <p class="label"><span class="r">Classes</span> — Regular week</p>
+        <h2 class="h3" id="contact-times" style="margin-top:16px">Class times</h2>
+        <ul style="list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--black);max-width:480px">
+          {
+            classTimesFooter.map((t) => (
+              <li style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600">{t}</li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+    <FAQ items={FAQ_CONTACT} showRound={false} />
+  </main>
+</BaseLayout>

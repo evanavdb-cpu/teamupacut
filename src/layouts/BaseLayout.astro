@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import MobileDock from '../components/MobileDock.astro';
+import FinalBell from '../components/FinalBell.astro';
+import { SITE } from '../data/site';
+import { openingHoursSpecification } from '../data/timetable';
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path without domain, e.g. "/" or "/timetable" — no trailing slash except home */
+  path: string;
+  faqItems?: FaqItem[];
+  showFinal?: boolean;
+  bodyClass?: string;
+}
+const {
+  title,
+  description,
+  path,
+  faqItems,
+  showFinal = true,
+  bodyClass = '',
+} = Astro.props;
+
+const canonical = path === '/' ? `${SITE.url}/` : `${SITE.url}${path}`;
+const ga4 = import.meta.env.PUBLIC_GA4_ID as string | undefined;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
+
+const sameAs = [SITE.instagram, SITE.mapsUrl, ...(SITE.facebook ? [SITE.facebook] : [])];
+
+const exerciseGym = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  '@id': `${SITE.url}/#gym`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: SITE.logo,
+  image: SITE.ogImage,
+  telephone: SITE.phoneDisplay.includes('[') ? undefined : SITE.phoneDisplay,
+  email: SITE.emailDisplay.includes('[') ? undefined : SITE.emailDisplay,
+  foundingDate: String(SITE.founded),
+  founder: { '@type': 'Person', name: SITE.founder },
+  priceRange: SITE.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
+  },
+  areaServed: [...SITE.areaServed],
+  openingHoursSpecification,
+  sameAs,
+};
+
+// Strip undefined telephone/email so Rich Results don't get placeholder junk
+if (!exerciseGym.telephone) delete (exerciseGym as { telephone?: string }).telephone;
+if (!exerciseGym.email) delete (exerciseGym as { email?: string }).email;
+
+const faqForLd = (faqItems ?? []).filter((i) => !i.hasPlaceholder);
+const faqLd =
+  faqForLd.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqForLd.map((i) => ({
+          '@type': 'Question',
+          name: i.q,
+          acceptedAnswer: { '@type': 'Answer', text: i.a },
+        })),
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {gsc && <meta name="google-site-verification" content={gsc} />}
+    <link rel="icon" href="/crest-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/crest-192.png" />
+    <link
+      rel="preload"
+      href="/fonts/archivo-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(exerciseGym)} />
+    {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+    {
+      ga4 && (
+        <script is:inline define:vars={{ ga4 }}>
+          window.addEventListener('load', () => {
+            const s = document.createElement('script');
+            s.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
+            s.async = true;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', ga4);
+          });
+        </script>
+      )
+    }
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <slot />
+    {showFinal && <FinalBell />}
+    <Footer />
+    <MobileDock />
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>

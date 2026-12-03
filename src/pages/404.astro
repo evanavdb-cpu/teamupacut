@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import IconArrow from '../components/IconArrow.astro';
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wrong corner. | Upacut Boxing & Fitness</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="icon" href="/crest-192.png" type="image/png" />
+    <link
+      rel="preload"
+      href="/fonts/archivo-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+  <body>
+    <main
+      id="main"
+      class="sec sec--black on-dark"
+      style="min-height:100svh;display:flex;align-items:center;padding-top:80px"
+    >
+      <div class="wrap">
+        <p class="label"><span class="r">404</span> — Page not found</p>
+        <h1 class="mega" style="font-size:clamp(72px,14vw,200px);margin-top:24px">Wrong corner.</h1>
+        <p class="lede" style="margin-top:32px;color:#e2dfd8;max-width:36ch">
+          That page isn’t on this side of the ropes. Book a class or head home.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:40px">
+          <a class="btn" href="/timetable#book" data-ga="book_click" data-loc="404">
+            Book a class <IconArrow />
+          </a>
+          <a class="btn btn--ghost" href="/">Go home</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

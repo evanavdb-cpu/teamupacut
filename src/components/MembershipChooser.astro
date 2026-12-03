@@ -1,0 +1,64 @@
+---
+import { VF } from '../data/site';
+import IconArrow from './IconArrow.astro';
+---
+
+<div class="chooser" data-chooser>
+  <div>
+    <div class="q">
+      <span class="label" id="q1">01 — How often?</span>
+      <div class="seg" role="group" aria-labelledby="q1">
+        <button type="button" data-set="freq:2x" aria-pressed="true"
+          >2× a week<small>Two classes, every week</small></button
+        >
+        <button type="button" data-set="freq:unl" aria-pressed="false"
+          >Unlimited<small>Every class on the timetable</small></button
+        >
+      </div>
+    </div>
+    <div class="q">
+      <span class="label" id="q2">02 — How long?</span>
+      <div class="seg" role="group" aria-labelledby="q2">
+        <button type="button" data-set="term:12" aria-pressed="true"
+          >12 months<small>Lowest weekly price</small></button
+        >
+        <button type="button" data-set="term:6" aria-pressed="false"
+          >6 months<small>Shorter commitment</small></button
+        >
+      </div>
+    </div>
+    <div class="walkin">
+      <div>
+        <span class="label" style="color:#fff">Just want to try it?</span>
+        <span class="h3">Walk-in class</span>
+      </div>
+      <b>$20</b>
+      <a class="btn btn--black" href={VF.classes} data-ga="book_click" data-loc="walkin">
+        Book a walk-in <IconArrow />
+      </a>
+    </div>
+  </div>
+  <div class="result" aria-live="polite">
+    <img class="crest-wm" src="/crest-256.png" width="256" height="256" alt="" loading="lazy" />
+    <div>
+      <span class="label">03 — Your membership</span>
+      <div class="result__name" data-plan-name style="margin-top:14px">2× a week · 12 months</div>
+    </div>
+    <div class="result__price">
+      <sup>$</sup><span data-price-d>31</span><span data-price-c>.99</span><em>per<br />week</em>
+    </div>
+    <ul>
+      <li><span>Classes</span><span data-plan-classes>2 classes a week</span></li>
+      <li><span>Term</span><span data-plan-term>12 months</span></li>
+      <li><span>Bookings</span><span>Book & cancel in the app, up to 1 hr before</span></li>
+      <li
+        ><span>Billing</span><span
+          ><span class="ph">[CONFIRM billing & terms]</span></span
+        ></li
+      >
+    </ul>
+    <a class="btn" href="#buy" data-ga="book_click" data-loc="chooser">
+      Get this membership <IconArrow />
+    </a>
+  </div>
+</div>

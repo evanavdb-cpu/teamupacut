@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MembershipChooser from '../components/MembershipChooser.astro';
+import PriceTable from '../components/PriceTable.astro';
+import VibefamEmbed from '../components/VibefamEmbed.astro';
+---
+
+<BaseLayout
+  title="Boxing Memberships & Prices Keilor East | Upacut"
+  description="Upacut membership prices: 2× a week from $31.99/week, unlimited from $41.99/week, or walk in for $20. Coached group boxing in Keilor East. Buy online."
+  path="/memberships-pricing"
+>
+  <main id="main">
+    <section class="sec sec--red" style="padding-top:180px">
+      <div class="wrap">
+        <p class="label" style="color:#fff">Memberships & pricing</p>
+        <h1 class="h2" style="margin:24px 0 72px;font-size:clamp(64px,11vw,190px)"
+          >Boxing memberships<br />in Keilor East.</h1
+        >
+        <MembershipChooser />
+        <PriceTable />
+        <div style="margin-top:64px">
+          <VibefamEmbed
+            kind="packages"
+            id="buy"
+            height={900}
+            heightMobile={1100}
+            footerNoteHtml='<span class="ph">[CONFIRM membership terms &amp; cancellation]</span>'
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

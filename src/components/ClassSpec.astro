@@ -1,0 +1,52 @@
+---
+import { Picture } from 'astro:assets';
+import bagWork from '../assets/images/bag-work.jpg';
+import IconArrow from './IconArrow.astro';
+---
+
+<section class="sec sec--black on-dark" id="the-class" aria-labelledby="r2-h">
+  <div class="wrap split">
+    <div class="split__media">
+      <figure>
+        <Picture
+          src={bagWork}
+          formats={['avif', 'webp']}
+          widths={[800, 1200]}
+          sizes="(max-width:1080px) 100vw, 50vw"
+          width={1200}
+          height={1247}
+          alt="Members throwing combinations on the red Upacut heavy bags during a group class"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Bag work · Group Boxing</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="label"><span class="r">R2</span> — The class</p>
+      <h2 class="h2" id="r2-h" style="margin-top:24px">One room.<br />Every level.</h2>
+      <p class="lede" style="margin-top:32px;color:#e2dfd8">
+        Beginners and regulars share the same floor, the same bags and the same coaching. You work at
+        your level; the coach keeps everyone moving.
+      </p>
+      <table class="spec">
+        <tr><th scope="row">Class</th><td>Group Boxing</td></tr>
+        <tr><th scope="row">Length</th><td>60 minutes, coached</td></tr>
+        <tr><th scope="row">Level</th><td>All levels — no experience needed</td></tr>
+        <tr><th scope="row">Days</th><td>Mon · Tue · Wed · Thu · Sat</td></tr>
+        <tr
+          ><th scope="row">Inside</th><td
+            >Full-size ring, rows of heavy bags, pads <span class="ph">[CONFIRM class format]</span></td
+          ></tr
+        >
+        <tr><th scope="row">Cost</th><td>$20 walk-in, or from $31.99/week</td></tr>
+        <tr><th scope="row">Parking</th><td>Free, front and rear</td></tr>
+      </table>
+      <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="#timetable" data-ga="book_click" data-loc="r2">
+          See this week <IconArrow />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

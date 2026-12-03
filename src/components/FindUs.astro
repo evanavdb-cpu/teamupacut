@@ -1,0 +1,63 @@
+---
+import { SITE } from '../data/site';
+import IconArrow from './IconArrow.astro';
+
+interface Props {
+  /** Show R7 label (home) vs plain contact intro */
+  showRound?: boolean;
+  headingId?: string;
+}
+const { showRound = true, headingId = 'r7-h' } = Astro.props;
+---
+
+<section class="sec sec--white" id="find-us" aria-labelledby={headingId}>
+  <div class="wrap find">
+    <div>
+      {
+        showRound ? (
+          <p class="label"><span class="r">R7</span> — Find us</p>
+        ) : (
+          <p class="label"><span class="r">Visit</span> — Keilor East</p>
+        )
+      }
+      <h2 class="sr-only" id={headingId}>Find Upacut in Keilor East</h2>
+      <address class="addr">Unit 7/22<br />Disney Ave,<br />Keilor East</address>
+      <p class="lede">A few minutes from Niddrie, Airport West, Essendon and Avondale Heights.</p>
+      <ul class="facts">
+        <li><span>Parking</span><span>Free, front and rear</span></li>
+        <li
+          ><span>Phone</span><span
+            ><a href={SITE.phoneTel} data-ga="call_click" data-loc="find"
+              ><span class="ph">{SITE.phoneDisplay}</span></a
+            ></span
+          ></li
+        >
+        <li
+          ><span>Email</span><span
+            ><a href={SITE.emailMailto} data-ga="email_click" data-loc="find"
+              ><span class="ph">{SITE.emailDisplay}</span></a
+            ></span
+          ></li
+        >
+        <li
+          ><span>Instagram</span><span
+            ><a href={SITE.instagram} target="_blank" rel="noopener">@upacutboxing</a></span
+          ></li
+        >
+      </ul>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="/timetable#book" data-ga="book_click" data-loc="find">
+          Book a class <IconArrow />
+        </a>
+        <a class="btn btn--ghost" href={SITE.mapsUrl} target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe
+        title="Map to Upacut Boxing & Fitness, Unit 7/22 Disney Ave, Keilor East"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src={SITE.mapsEmbed}></iframe>
+    </div>
+  </div>
+</section>

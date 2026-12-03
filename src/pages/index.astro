@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ticker from '../components/Ticker.astro';
+import NextBell from '../components/NextBell.astro';
+import FirstClassSteps from '../components/FirstClassSteps.astro';
+import ClassSpec from '../components/ClassSpec.astro';
+import Timetable from '../components/Timetable.astro';
+import VibefamEmbed from '../components/VibefamEmbed.astro';
+import MembershipChooser from '../components/MembershipChooser.astro';
+import PriceTable from '../components/PriceTable.astro';
+import Bulldog from '../components/Bulldog.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import FindUs from '../components/FindUs.astro';
+import FAQ from '../components/FAQ.astro';
+import IconArrow from '../components/IconArrow.astro';
+import heroRing from '../assets/images/hero-ring.jpg';
+import { FAQ_ITEMS } from '../data/faq';
+---
+
+<BaseLayout
+  title="Boxing Gym Keilor East | Upacut Boxing & Fitness · Since 1986"
+  description="Coached group boxing in Keilor East for every level. 60-minute classes Mon–Thu evenings and Saturday 9 am. Walk in for $20, free parking. Book online."
+  path="/"
+  faqItems={FAQ_ITEMS}
+>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero__media">
+        <Picture
+          src={heroRing}
+          formats={['avif', 'webp']}
+          widths={[800, 1308]}
+          sizes="100vw"
+          width={1308}
+          height={1202}
+          alt="Inside Upacut: the boxing ring under the bulldog crest, with red Upacut heavy bags lining both walls"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="wrap hero__inner">
+        <p class="kicker"
+          ><i aria-hidden="true"></i>Upacut Boxing & Fitness · Since 1986</p
+        >
+        <h1 id="hero-h" class="mega"
+          ><span class="ln">Boxing.</span>{' '}
+          <span class="ln"
+            ><span class="w">Keilor</span>{' '}
+            <span class="w">East<span class="dot">.</span></span></span
+          ></h1
+        >
+        <div class="hero__row">
+          <div class="hero__copy">
+            <p>
+              Coached group boxing for every level. Sixty minutes, five days a week, one room under
+              the bulldog. Walk in for $20.
+            </p>
+            <div class="hero__ctas">
+              <a class="btn" href="/timetable#book" data-ga="book_click" data-loc="hero">
+                Book a class <IconArrow />
+              </a>
+              <a class="btn btn--ghost" href="#memberships">Memberships</a>
+            </div>
+          </div>
+          <NextBell loc="hero-bell" />
+        </div>
+      </div>
+    </section>
+
+    <Ticker />
+    <FirstClassSteps />
+    <ClassSpec />
+
+    <section class="sec sec--white" id="timetable" aria-labelledby="r3-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="label"><span class="r">R3</span> — Timetable</p>
+            <h2 class="h2" id="r3-h">This week<br />at Upacut.</h2>
+          </div>
+          <div class="sec-head__side">
+            <p class="lede">Five classes a week. The red marker is the next one on.</p>
+            <a class="textlink" href="#book">Jump to live booking</a>
+          </div>
+        </div>
+        <Timetable />
+        <VibefamEmbed kind="classes" id="book" height={900} heightMobile={1100} />
+      </div>
+    </section>
+
+    <section class="sec sec--red" id="memberships" aria-labelledby="r4-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="label" style="color:#fff"
+              ><span style="color:#000">R4</span> — Memberships</p
+            >
+            <h2 class="h2" id="r4-h">Two questions.<br />One price.</h2>
+          </div>
+          <div class="sec-head__side">
+            <p class="lede"
+              >Answer two questions and see your weekly price. Every plan books through the same app.</p
+            >
+          </div>
+        </div>
+        <MembershipChooser />
+        <PriceTable />
+        <div style="margin-top:64px">
+          <VibefamEmbed
+            kind="packages"
+            id="buy"
+            height={820}
+            heightMobile={1000}
+            footerNoteHtml='<span class="ph">[CONFIRM membership terms &amp; cancellation]</span>'
+          />
+        </div>
+      </div>
+    </section>
+
+    <Bulldog />
+    <Gallery />
+    <Reviews />
+    <FindUs />
+    <FAQ />
+  </main>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import { SITE } from '../data/site';
+import { classTimesFooter } from '../data/timetable';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="/">
+          <img src="/crest-192.png" width="44" height="44" alt="Upacut bulldog crest" loading="lazy" />
+          <span><b>UPACUT</b><small>BOXING & FITNESS · EST. 1986</small></span>
+        </a>
+        <p style="margin-top:24px;max-width:34ch">
+          Keilor East's boxing gym, founded in 1986 by John “Johnny” Sfyris.
+        </p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <address>
+          <b>Upacut Boxing & Fitness</b><br />
+          {SITE.address.street}<br />
+          {SITE.address.locality} {SITE.address.region} {SITE.address.postalCode}
+        </address>
+        <ul style="margin-top:12px">
+          <li>
+            <a href={SITE.phoneTel} data-ga="call_click" data-loc="footer"
+              ><span class="ph">{SITE.phoneDisplay}</span></a
+            >
+          </li>
+          <li>
+            <a href={SITE.emailMailto} data-ga="email_click" data-loc="footer"
+              ><span class="ph">{SITE.emailDisplay}</span></a
+            >
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2>Classes</h2>
+        <ul>
+          {classTimesFooter.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/timetable">Timetable</a></li>
+          <li><a href="/memberships-pricing">Memberships & pricing</a></li>
+          <li><a href="/about-us">About Upacut</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href="/privacy-policy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__mark" aria-hidden="true">UPACUT</div>
+    <div class="foot__legal">
+      <span>© <span data-year>{year}</span> Upacut Boxing & Fitness · {SITE.legalName}</span>
+      <span>Bookings powered by Vibefam</span>
+    </div>
+  </div>
+</footer>

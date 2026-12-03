@@ -1,0 +1,73 @@
+---
+import { VF } from '../data/site';
+
+interface Props {
+  kind: 'classes' | 'packages';
+  id?: string;
+  /** Desktop min-height */
+  height?: number;
+  /** Mobile min-height (--hm) */
+  heightMobile?: number;
+  footerNote?: string;
+  footerNoteHtml?: string;
+}
+const {
+  kind,
+  id,
+  height = kind === 'classes' ? 900 : 820,
+  heightMobile = kind === 'classes' ? 1100 : 1000,
+  footerNote,
+  footerNoteHtml,
+} = Astro.props;
+
+const url = kind === 'classes' ? VF.classes : VF.packages;
+const barLabel =
+  kind === 'classes'
+    ? 'Live timetable · book & cancel in Vibefam'
+    : 'Memberships & passes · secure checkout in Vibefam';
+const title =
+  kind === 'classes'
+    ? 'Book a class at Upacut Boxing & Fitness (Vibefam)'
+    : 'Buy an Upacut membership or walk-in pass (Vibefam)';
+const loading =
+  kind === 'classes' ? 'Loading the live timetable…' : 'Loading memberships…';
+const fallbackLabel =
+  kind === 'classes' ? 'Open the booking calendar →' : 'Open memberships in Vibefam →';
+const fallbackPrefix =
+  kind === 'classes' ? 'Calendar not showing?' : 'Packages not showing?';
+const locBar = kind === 'classes' ? 'classes-bar' : 'packages-bar';
+const locFoot = kind === 'classes' ? 'classes-foot' : 'packages-foot';
+---
+
+<div class="embed" id={id}>
+  <div class="embed__bar">
+    <span class="label"><i aria-hidden="true"></i>{barLabel}</span>
+    <a
+      class="textlink"
+      href={url}
+      target="_blank"
+      rel="noopener"
+      data-ga="vibefam_fallback"
+      data-loc={locBar}>Open full screen</a
+    >
+  </div>
+  <div class="embed__frame" style={`--h:${height}px;--hm:${heightMobile}px`}>
+    <span class="loading">{loading}</span>
+    <iframe data-src={url} title={title} loading="lazy" allow="payment"></iframe>
+  </div>
+  <div class="embed__foot">
+    <span
+      >{fallbackPrefix}{' '}
+      <a href={url} target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc={locFoot}
+        >{fallbackLabel}</a
+      ></span
+    >
+    {
+      footerNoteHtml ? (
+        <span set:html={footerNoteHtml} />
+      ) : (
+        <span>{footerNote ?? (kind === 'classes' ? 'Cancel up to 1 hour before class.' : '')}</span>
+      )
+    }
+  </div>
+</div>

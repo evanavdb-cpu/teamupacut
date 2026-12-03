@@ -1,0 +1,69 @@
+---
+import { SITE } from '../data/site';
+import type { FaqItem } from '../data/faq';
+import { FAQ_ITEMS } from '../data/faq';
+
+interface Props {
+  items?: FaqItem[];
+  showRound?: boolean;
+  showIntro?: boolean;
+  headingId?: string;
+}
+const {
+  items = FAQ_ITEMS,
+  showRound = true,
+  showIntro = true,
+  headingId = 'r8-h',
+} = Astro.props;
+---
+
+<section class="sec sec--bone" id="faq" aria-labelledby={headingId}>
+  <div class="wrap">
+    {
+      showIntro && (
+        <div class="sec-head">
+          <div>
+            <p class="label">
+              {showRound ? (
+                <>
+                  <span class="r">R8</span> — Questions
+                </>
+              ) : (
+                <>
+                  <span class="r">FAQ</span> — Questions
+                </>
+              )}
+            </p>
+            <h2 class="h2" id={headingId}>Before you<br />walk in.</h2>
+          </div>
+          <div class="sec-head__side">
+            <p class="lede">
+              Still unsure? Call{' '}
+              <a href={SITE.phoneTel} data-ga="call_click" data-loc="faq"
+                ><span class="ph">{SITE.phoneDisplay}</span></a
+              >{' '}
+              or just book. The coach will look after you.
+            </p>
+          </div>
+        </div>
+      )
+    }
+    <div class="faq">
+      {
+        items.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}</summary>
+            {item.hasPlaceholder ? (
+              <p set:html={item.a.replace(
+                /(\[CONFIRM[^\]]*\])/,
+                '<span class="ph">$1</span>',
+              )} />
+            ) : (
+              <p>{item.a}</p>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
