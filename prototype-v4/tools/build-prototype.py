@@ -2,6 +2,7 @@ import json, re
 ARR='<svg class="arr" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 VF_C="https://bookings.vibefam.com/upacutboxingandfitness/classes#widget"
 VF_P="https://bookings.vibefam.com/upacutboxingandfitness/packages"
+VF_ALLOW='allow="payment; fullscreen; clipboard-read; clipboard-write" allowfullscreen'
 MAPS="https://www.google.com/maps/place/Upacut+Boxing+and+Fitness/@-37.7328453,144.8556985,17z/data=!3m2!1e3!4b1!4m6!3m5!1s0x6ad65eb96937ffd9:0x31bdd211ae617eb5!8m2!3d-37.7328453!4d144.8556985!16s%2Fg%2F11dfhxqcgb"
 TEL="tel:+61430306707"
 PHONE="0430 306 707"
@@ -94,13 +95,13 @@ def embed(kind,h=900,hm=1100):
         return f'''<div class="embed" id="book">
   <div class="embed__bar"><span class="label"><i aria-hidden="true"></i>Live timetable · book &amp; cancel in Vibefam</span><a class="textlink" href="{VF_C}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="classes-bar">Open full screen</a></div>
   <div class="embed__frame" style="--h:{h}px;--hm:{hm}px"><span class="loading">Loading the live timetable…</span>
-    <iframe src="{VF_C}" title="Book a class at Upacut Boxing &amp; Fitness (Vibefam)" loading="lazy" allow="payment"></iframe></div>
+    <iframe src="{VF_C}" title="Book a class at Upacut Boxing &amp; Fitness (Vibefam)" loading="lazy" {VF_ALLOW}></iframe></div>
   <div class="embed__foot"><span>Calendar not showing? <a href="{VF_C}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="classes-foot">Open the booking calendar →</a></span><span>Cancel up to 1 hour before class.</span></div>
 </div>'''
     return f'''<div class="embed" id="buy">
   <div class="embed__bar"><span class="label"><i aria-hidden="true"></i>Memberships &amp; passes · secure checkout in Vibefam</span><a class="textlink" href="{VF_P}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="packages-bar">Open full screen</a></div>
   <div class="embed__frame" style="--h:{h}px;--hm:{hm}px"><span class="loading">Loading memberships…</span>
-    <iframe src="{VF_P}" title="Buy an Upacut membership or walk-in pass (Vibefam)" loading="lazy" allow="payment"></iframe></div>
+    <iframe src="{VF_P}#widget" title="Buy an Upacut membership or walk-in pass (Vibefam)" loading="lazy" {VF_ALLOW}></iframe></div>
   <div class="embed__foot"><span>Packages not showing? <a href="{VF_P}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="packages-foot">Open memberships in Vibefam →</a></span><span><span class="ph">[CONFIRM membership terms &amp; cancellation]</span></span></div>
 </div>'''
 
@@ -195,6 +196,7 @@ def footer(prefix=""):
   <a class="btn" href="{p}timetable.html#book" data-ga="book_click" data-loc="dock">Book {ARR}</a>
 </div>
 <script src="app.js" defer></script>
+<script src="https://bookings.vibefam.com/widget-embed.js" defer></script>
 </body>
 </html>
 '''
