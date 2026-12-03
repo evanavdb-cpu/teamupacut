@@ -46,7 +46,7 @@ Section rhythm (home): black hero → red ticker → bone → black → white �
 ## 5. Logo
 - The existing round bulldog crest (`assets/crest.png`, transparent outside the circle). Don't redraw, recolour, outline, stretch or crop. Get a vector made before print.
 - Web lockup: crest 44px + "UPACUT" in Archivo 900/62% + mono sub-line "BOXING & FITNESS · EST. 1986" (sub-line hidden under 640px).
-- Feature use: the crest at 300–520px inside a slowly rotating mono text ring ("UPACUT BOXING & FITNESS · KEILOR EAST · EST. 1986 · GROUP BOXING"), flanked by "19" (outlined) and "86" (solid). This is the R5 "bulldog" moment.
+- Feature use: the crest at 300–520px inside a slowly rotating mono text ring ("UPACUT BOXING & FITNESS · KEILOR EAST · EST. 1986 · LOCAL BOXING CLUB"), flanked by "19" (outlined) and "86" (solid). This is the R5 "bulldog" moment.
 - Watermark: crest at 7% opacity, greyscale, cropped by the membership result card only.
 
 ## 6. Photography
