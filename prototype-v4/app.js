@@ -105,6 +105,54 @@
   // --- embeds: hide loader once iframe has loaded ---
   document.querySelectorAll(".embed__frame iframe").forEach(f => f.addEventListener("load", () => { const l = f.parentElement.querySelector(".loading"); l && l.remove(); }));
 
+  // --- Google reviews: fetched live (Places API terms forbid storing them), top-rated first ---
+  const rv = document.querySelector("[data-reviews]");
+  if (rv && rv.dataset.key) {
+    const load = async () => {
+      try {
+        await new Promise((ok, bad) => {
+          window.__upacutMaps = ok;
+          const s = document.createElement("script");
+          s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(rv.dataset.key)}&v=weekly&loading=async&callback=__upacutMaps`;
+          s.async = true; s.onerror = bad; document.head.append(s);
+        });
+        const { Place } = await google.maps.importLibrary("places");
+        let place;
+        if (rv.dataset.place) place = new Place({ id: rv.dataset.place });
+        else ({ places: [place] } = await Place.searchByText({ textQuery: "Upacut Boxing and Fitness, 7/22 Disney Ave, Keilor East VIC 3033", fields: ["id"] }));
+        await place.fetchFields({ fields: ["rating", "userRatingCount", "reviews", "googleMapsURI"] });
+        if (place.rating) rv.querySelector("[data-rv-rating]").textContent = place.rating.toFixed(1);
+        if (place.userRatingCount) rv.querySelector("[data-rv-count]").textContent = place.userRatingCount;
+        if (place.googleMapsURI) rv.querySelector("[data-rv-maps]").href = place.googleMapsURI;
+        const top = (place.reviews || []).filter(r => r.text)
+          .sort((a, b) => (b.rating - a.rating) || ((b.publishTime || 0) - (a.publishTime || 0))).slice(0, 4);
+        if (!top.length) return;
+        const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+        const list = rv.querySelector("[data-rv-list]");
+        list.replaceChildren(...top.map(r => {
+          const fig = el("figure", "quote"), a = r.authorAttribution || {};
+          fig.style.margin = "0";
+          fig.append(el("div", "stars rv-stars", "★".repeat(Math.round(r.rating || 0))));
+          fig.lastChild.setAttribute("aria-label", `${r.rating} out of 5 stars`);
+          fig.append(el("blockquote", "rv-text", r.text));
+          const by = el("footer", "rv-by");
+          if (a.photoURI) { const img = el("img"); img.src = a.photoURI; img.alt = ""; img.width = img.height = 36; img.referrerPolicy = "no-referrer"; by.append(img); }
+          const who = el("div");
+          const name = el(a.uri ? "a" : "span", "rv-name", a.displayName || "Google user");
+          if (a.uri) { name.href = a.uri; name.target = "_blank"; name.rel = "noopener"; }
+          who.append(name, el("span", "label muted", r.relativePublishTimeDescription || ""));
+          by.append(who);
+          if (r.googleMapsURI) { const src = el("a", "rv-src label", "View on Google"); src.href = r.googleMapsURI; src.target = "_blank"; src.rel = "noopener"; by.append(src); }
+          fig.append(by);
+          return fig;
+        }));
+        rv.querySelector("[data-rv-attr]").hidden = false;
+      } catch (err) { console.warn("Google reviews unavailable", err); }
+    };
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px 0px" });
+    io.observe(rv);
+  }
+
   // --- GA4 events (gtag is only present when PUBLIC_GA4_ID is set in production) ---
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-ga]"); if (!a || typeof window.gtag !== "function") return;

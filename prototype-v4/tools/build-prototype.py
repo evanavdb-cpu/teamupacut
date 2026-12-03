@@ -2,15 +2,31 @@ import json, re
 ARR='<svg class="arr" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 VF_C="https://bookings.vibefam.com/upacutboxingandfitness/classes#widget"
 VF_P="https://bookings.vibefam.com/upacutboxingandfitness/packages"
+VF_ALLOW='allow="payment; fullscreen; clipboard-read; clipboard-write" allowfullscreen'
 MAPS="https://www.google.com/maps/place/Upacut+Boxing+and+Fitness/@-37.7328453,144.8556985,17z/data=!3m2!1e3!4b1!4m6!3m5!1s0x6ad65eb96937ffd9:0x31bdd211ae617eb5!8m2!3d-37.7328453!4d144.8556985!16s%2Fg%2F11dfhxqcgb"
-TEL="tel:+61400000000"  # PLACEHOLDER: replace with [OFFICIAL PHONE]
+TEL="tel:+61430306707"
+PHONE="0430 306 707"
+EMAIL="info@teamupacut.com"
+APP_IOS=""  # Vibefam app: App Store URL (badge hidden while empty)
+APP_ANDROID=""  # Vibefam app: Google Play URL (badge hidden while empty)
+# Google reviews load live in the browser (Places API terms forbid storing them).
+# Browser key restricted to teamupacut.com referrers + Maps JavaScript API & Places API (New).
+PLACES_KEY=""
+PLACE_ID=""  # optional; found by name search when empty
+# Hand-picked Google reviews, word for word (shown while PLACES_KEY is empty).
+REVIEWS=[  # (name, profile URL or "", text, source label)
+ ("The local Explorer","https://www.google.com/maps/contrib/114665057037433798004/reviews","Really good boxing and fitness gym with a welcoming and energetic atmosphere. Looks like a great place to train, whether you\u2019re into boxing or just looking to improve your fitness. Definitely seems like a solid local gym.","Google review"),
+ ("Tracie Trey","https://www.google.com/maps/contrib/115532671907673852745/reviews","Great vibe, excellent work out!","Google review"),
+ ("Laura Di Lizia","","An awesome class with awesome people","Recommends Upacut"),
+ ("Chris Gray","","Great environment! Johnny and the team are very welcoming! Highly recommend.","Recommends Upacut"),
+]
 FAQ=[
  ("Do I need boxing experience?","No. Group Boxing is coached for all levels, and beginners train in the same room as everyone else. Your coach shows you what to do from the first bell."),
  ("What does it cost?","A walk-in class is $20. Memberships start at $31.99 a week (2× a week, 12 months). Unlimited is $41.99 a week on 12 months or $46.99 on 6 months."),
  ("When are classes?","Monday 6:00–7:00 pm, Tuesday to Thursday 5:30–6:30 pm, and Saturday 9:00–10:00 am. Every class runs for 60 minutes. Friday and Sunday are rest days."),
  ("Can I cancel a booking?","Yes. Cancel in Vibefam up to 1 hour before your class starts."),
  ("Where do I park?","Free parking at the front and rear of Unit 7/22 Disney Ave, Keilor East. We're a few minutes from Niddrie, Airport West, Essendon and Avondale Heights."),
- ("What should I bring?","Comfortable training gear and a water bottle. Gloves and wraps: [CONFIRM whether first-timers can borrow or buy them on the day]."),
+ ("What should I bring?","Comfortable training gear and a water bottle. No gloves? Borrow a pair from us."),
 ]
 def faq_html():
     out=[]
@@ -20,7 +36,7 @@ def faq_html():
     return "\n".join(out)
 def faq_ld():
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ if "[" not in a]}
-GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"[OFFICIAL PHONE in +61 format]","email":"[OFFICIAL EMAIL]","foundingDate":"1986","founder":{"@type":"Person","name":"John Sfyris"},"priceRange":"$20–$46.99/week",
+GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"+61 430 306 707","email":EMAIL,"foundingDate":"1986","founder":{"@type":"Person","name":"John Sfyris"},"priceRange":"$20–$46.99/week",
  "address":{"@type":"PostalAddress","streetAddress":"Unit 7/22 Disney Ave","addressLocality":"Keilor East","addressRegion":"VIC","postalCode":"3033","addressCountry":"AU"},
  "geo":{"@type":"GeoCoordinates","latitude":-37.7328453,"longitude":144.8556985},
  "areaServed":["Keilor East","Niddrie","Airport West","Essendon","Avondale Heights"],
@@ -67,7 +83,7 @@ def nav(prefix=""):
       <li><a href="{p}index.html#since-1986">Since 1986</a></li>
       <li><a href="{p}index.html#find-us">Find us</a></li>
     </ul></nav>
-    <a class="tel" href="{TEL}" data-ga="call_click" data-loc="nav">[OFFICIAL PHONE]</a>
+    <a class="tel" href="{TEL}" data-ga="call_click" data-loc="nav">{PHONE}</a>
     <a class="btn btn--sm" href="{p}timetable.html#book" data-ga="book_click" data-loc="nav">Book a class {ARR}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top">Menu</button>
   </div>
@@ -79,13 +95,13 @@ def embed(kind,h=900,hm=1100):
         return f'''<div class="embed" id="book">
   <div class="embed__bar"><span class="label"><i aria-hidden="true"></i>Live timetable · book &amp; cancel in Vibefam</span><a class="textlink" href="{VF_C}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="classes-bar">Open full screen</a></div>
   <div class="embed__frame" style="--h:{h}px;--hm:{hm}px"><span class="loading">Loading the live timetable…</span>
-    <iframe src="{VF_C}" title="Book a class at Upacut Boxing &amp; Fitness (Vibefam)" loading="lazy" allow="payment"></iframe></div>
+    <iframe src="{VF_C}" title="Book a class at Upacut Boxing &amp; Fitness (Vibefam)" loading="lazy" {VF_ALLOW}></iframe></div>
   <div class="embed__foot"><span>Calendar not showing? <a href="{VF_C}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="classes-foot">Open the booking calendar →</a></span><span>Cancel up to 1 hour before class.</span></div>
 </div>'''
     return f'''<div class="embed" id="buy">
   <div class="embed__bar"><span class="label"><i aria-hidden="true"></i>Memberships &amp; passes · secure checkout in Vibefam</span><a class="textlink" href="{VF_P}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="packages-bar">Open full screen</a></div>
   <div class="embed__frame" style="--h:{h}px;--hm:{hm}px"><span class="loading">Loading memberships…</span>
-    <iframe src="{VF_P}" title="Buy an Upacut membership or walk-in pass (Vibefam)" loading="lazy" allow="payment"></iframe></div>
+    <iframe src="{VF_P}#widget" title="Buy an Upacut membership or walk-in pass (Vibefam)" loading="lazy" {VF_ALLOW}></iframe></div>
   <div class="embed__foot"><span>Packages not showing? <a href="{VF_P}" target="_blank" rel="noopener" data-ga="vibefam_fallback" data-loc="packages-foot">Open memberships in Vibefam →</a></span><span><span class="ph">[CONFIRM membership terms &amp; cancellation]</span></span></div>
 </div>'''
 
@@ -137,6 +153,15 @@ def price_table():
   <tbody><tr><th scope="row">2× a week</th><td>$31.99</td><td>$36.99</td></tr><tr><th scope="row">Unlimited</th><td>$41.99</td><td>$46.99</td></tr><tr><th scope="row">Walk-in (one class)</th><td colspan="2">$20</td></tr></tbody>
 </table>'''
 
+def reviews_html():
+    from html import escape
+    def who(n,u): return f'<a class="rv-name" href="{u}" target="_blank" rel="noopener">{escape(n)}</a>' if u else f'<span class="rv-name">{escape(n)}</span>'
+    return "\n".join(f'<figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">\u201c</span><blockquote class="rv-text">{escape(t)}</blockquote><footer class="rv-by"><div>{who(n,u)}<span class="label muted">{escape(src)}</span></div></footer></figure>' for n,u,t,src in REVIEWS)
+def app_links():
+    links=[(u,l,k) for u,l,k in ((APP_IOS,"App Store","ios"),(APP_ANDROID,"Google Play","android")) if u]
+    if not links: return ""
+    items="".join(f'<li><a href="{u}" rel="noopener" target="_blank" data-ga="app_click" data-loc="footer-{k}">{l}</a></li>' for u,l,k in links)
+    return f'<p class="label" style="margin-top:24px">Book in the Vibefam app</p><ul style="margin-top:8px">{items}</ul>'
 def footer(prefix=""):
     p=prefix
     return f'''<section class="final" aria-labelledby="final-h">
@@ -154,15 +179,15 @@ def footer(prefix=""):
     <div class="foot__grid">
       <div>
         <a class="brand" href="{p}index.html"><img src="assets/crest-192.png" width="44" height="44" alt="Upacut bulldog crest" loading="lazy"><span><b>UPACUT</b><small>BOXING &amp; FITNESS · EST. 1986</small></span></a>
-        <p style="margin-top:24px;max-width:34ch">Keilor East's boxing gym, founded in 1986 by John “Johnny” Sfyris.</p>
+        <p style="margin-top:24px;max-width:34ch">Keilor East's boxing gym, since 1986.</p>{app_links()}
       </div>
       <div><h2>Visit</h2><address><b>Upacut Boxing &amp; Fitness</b><br>Unit 7/22 Disney Ave<br>Keilor East VIC 3033</address>
-        <ul style="margin-top:12px"><li><a href="{TEL}" data-ga="call_click" data-loc="footer">[OFFICIAL PHONE]</a></li><li><a href="mailto:[OFFICIAL EMAIL]" data-ga="email_click" data-loc="footer">[OFFICIAL EMAIL]</a></li></ul></div>
+        <ul style="margin-top:12px"><li><a href="{TEL}" data-ga="call_click" data-loc="footer">{PHONE}</a></li><li><a href="mailto:{EMAIL}" data-ga="email_click" data-loc="footer">{EMAIL}</a></li></ul></div>
       <div><h2>Classes</h2><ul><li>Mon 6:00–7:00 pm</li><li>Tue–Thu 5:30–6:30 pm</li><li>Sat 9:00–10:00 am</li><li>Fri &amp; Sun rest days</li></ul></div>
       <div><h2>Site</h2><ul><li><a href="{p}timetable.html">Timetable</a></li><li><a href="{p}memberships-pricing.html">Memberships &amp; pricing</a></li><li><a href="{p}index.html#since-1986">About Upacut</a></li><li><a href="{p}index.html#find-us">Contact</a></li><li><a href="https://www.instagram.com/upacutboxing/" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://teamupacut.com/privacy-policy">Privacy policy</a></li></ul></div>
     </div>
     <div class="foot__mark" aria-hidden="true">UPACUT</div>
-    <div class="foot__legal"><span>© <span data-year>2026</span> Upacut Boxing &amp; Fitness · Sfyris Enterprises Pty Ltd</span><span>Bookings powered by Vibefam</span></div>
+    <div class="foot__legal"><span>© <span data-year>2026</span> Upacut Boxing &amp; Fitness</span><span>Bookings powered by Vibefam</span></div>
   </div>
 </footer>
 <div class="dock" role="region" aria-label="Quick booking">
@@ -171,6 +196,7 @@ def footer(prefix=""):
   <a class="btn" href="{p}timetable.html#book" data-ga="book_click" data-loc="dock">Book {ARR}</a>
 </div>
 <script src="app.js" defer></script>
+<script src="https://bookings.vibefam.com/widget-embed.js" defer></script>
 </body>
 </html>
 '''
@@ -217,7 +243,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
     <div class="steps">
       <div class="step rise"><span class="n">01</span><div><h3>Book</h3><p>Pick a class on the timetable and book in Vibefam. Plans change? Cancel up to 1 hour before.</p></div></div>
       <div class="step rise"><span class="n">02</span><div><h3>Park</h3><p>Free parking at the front and rear of Unit 7/22 Disney Ave, Keilor East. Arrive 10 minutes early.</p></div></div>
-      <div class="step rise"><span class="n">03</span><div><h3>Glove up</h3><p>Wear comfortable training gear, bring water. <span class="ph">[CONFIRM: gloves &amp; wraps to borrow or buy]</span></p></div></div>
+      <div class="step rise"><span class="n">03</span><div><h3>Glove up</h3><p>Wear comfortable training gear, bring water. No gloves? Borrow a pair from us.</p></div></div>
       <div class="step rise"><span class="n">04</span><div><h3>Box</h3><p>Sixty minutes, coached from the first bell to the last. Every level trains in the same room.</p></div></div>
     </div>
     <div class="steps-cta"><a class="btn" href="timetable.html#book" data-ga="book_click" data-loc="r1">Book your first class {ARR}</a><span class="label muted">Walk-in $20 · pay in Vibefam</span></div>
@@ -226,7 +252,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
 
 <section class="sec sec--black on-dark" id="the-class" aria-labelledby="r2-h">
   <div class="wrap split">
-    <div class="split__media"><figure>{pic("bag-work",1200,1247,"Members throwing combinations on the red Upacut heavy bags during a group class",sizes="(max-width:1080px) 100vw, 50vw")}<figcaption>Bag work · Group Boxing</figcaption></figure></div>
+    <div class="split__media"><figure>{pic("bag-work",1200,1247,"Members throwing combinations on the red Upacut heavy bags during a group class",sizes="(max-width:1080px) 100vw, 50vw")}</figure></div>
     <div>
       <p class="label"><span class="r">R2</span> — The class</p>
       <h2 class="h2" id="r2-h" style="margin-top:24px">One room.<br>Every level.</h2>
@@ -236,7 +262,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
         <tr><th scope="row">Length</th><td>60 minutes, coached</td></tr>
         <tr><th scope="row">Level</th><td>All levels — no experience needed</td></tr>
         <tr><th scope="row">Days</th><td>Mon · Tue · Wed · Thu · Sat</td></tr>
-        <tr><th scope="row">Inside</th><td>Full-size ring, rows of heavy bags, pads <span class="ph">[CONFIRM class format]</span></td></tr>
+        <tr><th scope="row">Inside</th><td>Full-size ring, rows of heavy bags, pads, weighted equipment, strength and conditioning, cardio</td></tr>
         <tr><th scope="row">Cost</th><td>$20 walk-in, or from $31.99/week</td></tr>
         <tr><th scope="row">Parking</th><td>Free, front and rear</td></tr>
       </table>
@@ -274,17 +300,12 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
     <div class="dog">
       <div class="dog__year" aria-hidden="true">19</div>
       <div class="dog__crest">
-        <svg class="dog__ring" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="ring" d="M250,250 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"/></defs><text><textPath href="#ring" textLength="1420">Upacut boxing &amp; fitness · Keilor East · Est. 1986 · Johnny Sfyris ·</textPath></text></svg>
+        <svg class="dog__ring" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="ring" d="M250,250 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"/></defs><text><textPath href="#ring" textLength="1420">Upacut boxing &amp; fitness · Keilor East · Est. 1986 · Group boxing ·</textPath></text></svg>
         <img src="assets/crest.png" width="512" height="512" alt="The Upacut bulldog crest: a bulldog in red gloves, Est. 86" loading="lazy">
       </div>
       <div class="dog__year dog__year--r" aria-hidden="true">86</div>
     </div>
     <h2 class="h2" id="r5-h" style="text-align:center;margin-top:48px">Since 1986.</h2>
-    <div class="dog__story">
-      <div><h3>The founder</h3><p>John “Johnny” Sfyris started Upacut in 1986. <span data-years>40</span> years later the bulldog he put on the crest still hangs over the ring.</p></div>
-      <div><h3>The room</h3><p>A full-size ring, rows of red Upacut bags, and space for a whole class to work at once. Unit 7/22 Disney Ave, Keilor East.</p></div>
-      <div><h3>In his words</h3><p><span class="ph">[PLACEHOLDER: a short quote from Johnny, word for word, with permission]</span></p></div>
-    </div>
     <div class="years"><span>1986</span><span class="years__bar" aria-hidden="true"></span><span><span data-years>40</span> years</span></div>
   </div>
 </section>
@@ -292,26 +313,25 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
 <section class="sec sec--black on-dark" style="padding-top:0" aria-label="Photos from Upacut">
   <div class="wrap">
     <div class="gallery">
-      <figure class="g1">{pic("crew",1206,857,"A big group of Upacut members together on the gym floor after a session",sizes="(max-width:640px) 100vw, 60vw")}<figcaption>The crew</figcaption></figure>
-      <figure class="g2">{pic("class-ring",1200,776,"A coach holding pads for members beside the ring",sizes="(max-width:640px) 50vw, 40vw")}<figcaption>On the pads</figcaption></figure>
-      <figure class="g3">{pic("red-bags",1200,1600,"A row of red Upacut heavy bags, each printed with the bulldog crest",sizes="(max-width:640px) 50vw, 40vw")}<figcaption>The bags</figcaption></figure>
-      <figure class="g4">{pic("hero-ring",1308,1202,"The Upacut ring and crest wall",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>The ring</figcaption></figure>
-      <figure class="g5">{pic("bag-work",1200,1247,"A member in gloves working the heavy bag",sizes="25vw")}<figcaption>Bag work</figcaption></figure>
+      <figure class="g1">{pic("crew",1206,857,"A big group of Upacut members together on the gym floor after a session",sizes="(max-width:640px) 100vw, 60vw")}</figure>
+      <figure class="g2">{pic("class-ring",1200,776,"A coach holding pads for members beside the ring",sizes="(max-width:640px) 50vw, 40vw")}</figure>
+      <figure class="g3">{pic("red-bags",1200,1600,"A row of red Upacut heavy bags, each printed with the bulldog crest",sizes="(max-width:640px) 50vw, 40vw")}</figure>
+      <figure class="g4">{pic("hero-ring",1308,1202,"The Upacut ring and crest wall",sizes="(max-width:640px) 50vw, 33vw")}</figure>
+      <figure class="g5">{pic("bag-work",1200,1247,"A member in gloves working the heavy bag",sizes="25vw")}</figure>
     </div>
   </div>
 </section>
 
-<section class="sec sec--bone" id="reviews" aria-labelledby="r6-h">
+<section class="sec sec--bone" id="reviews" aria-labelledby="r6-h" data-reviews data-key="{PLACES_KEY}" data-place="{PLACE_ID}">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="label"><span class="r">R6</span> — Reviews</p><h2 class="h2" id="r6-h">Ask the<br>regulars.</h2></div>
-      <div class="sec-head__side rating"><span class="big">4.9</span><div><div class="stars" aria-hidden="true">★★★★★</div><p class="label muted" style="margin-top:8px">Google · 12 reviews <span class="ph">[VERIFY at launch]</span></p><a class="textlink" href="{MAPS}" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">Read them on Google</a></div></div>
+      <div class="sec-head__side rating"><span class="big" data-rv-rating>4.9</span><div><div class="stars" aria-hidden="true">★★★★★</div><p class="label muted" style="margin-top:8px">Google · <span data-rv-count>13</span> reviews</p><a class="textlink" href="{MAPS}" data-rv-maps target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">Read them on Google</a></div></div>
     </div>
-    <div class="quotes">
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real Google review, word for word, with permission]</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real review]</span></footer></figure>
-      <figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">“</span><div class="skel"></div><div class="skel"></div><div class="skel"></div><footer class="label muted"><span class="ph">[PLACEHOLDER: real review]</span></footer></figure>
+    <div class="quotes" data-rv-list aria-live="polite">
+{reviews_html()}
     </div>
+    <p class="rv-attr" data-rv-attr hidden>Reviews from <span translate="no">Google Maps</span></p>
   </div>
 </section>
 
@@ -324,8 +344,8 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
       <p class="lede">A few minutes from Niddrie, Airport West, Essendon and Avondale Heights.</p>
       <ul class="facts">
         <li><span>Parking</span><span>Free, front and rear</span></li>
-        <li><span>Phone</span><span><a href="{TEL}" data-ga="call_click" data-loc="find">[OFFICIAL PHONE]</a></span></li>
-        <li><span>Email</span><span><a href="mailto:[OFFICIAL EMAIL]" data-ga="email_click" data-loc="find">[OFFICIAL EMAIL]</a></span></li>
+        <li><span>Phone</span><span><a href="{TEL}" data-ga="call_click" data-loc="find">{PHONE}</a></span></li>
+        <li><span>Email</span><span><a href="mailto:{EMAIL}" data-ga="email_click" data-loc="find">{EMAIL}</a></span></li>
         <li><span>Instagram</span><span><a href="https://www.instagram.com/upacutboxing/" target="_blank" rel="noopener">@upacutboxing</a></span></li>
       </ul>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="timetable.html#book" data-ga="book_click" data-loc="find">Book a class {ARR}</a><a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">Directions</a></div>
@@ -338,7 +358,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
   <div class="wrap">
     <div class="sec-head">
       <div><p class="label"><span class="r">R8</span> — Questions</p><h2 class="h2" id="r8-h">Before you<br>walk in.</h2></div>
-      <div class="sec-head__side"><p class="lede">Still unsure? Call <a href="{TEL}" data-ga="call_click" data-loc="faq">[OFFICIAL PHONE]</a> or just book. The coach will look after you.</p></div>
+      <div class="sec-head__side"><p class="lede">Still unsure? Call <a href="{TEL}" data-ga="call_click" data-loc="faq">{PHONE}</a> or just book. The coach will look after you.</p></div>
     </div>
     <div class="faq">{faq_html()}</div>
   </div>
