@@ -241,7 +241,7 @@ button{font:inherit;color:inherit}
 .quote .skel:nth-child(3){width:92%}.quote .skel:nth-child(4){width:78%}
 .quote footer{margin-top:var(--s3)}
 .rv-stars{font-size:18px;letter-spacing:3px;margin-bottom:12px}
-.rv-text{margin:0;font-size:17px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.rv-text{margin:0;white-space:pre-line;font-size:17px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
 .rv-by{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .rv-by img{border-radius:50%;flex:none}
 .rv-by div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
@@ -350,7 +350,6 @@ button{font:inherit;color:inherit}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
   .g1,.g4{grid-column:1/3;grid-row:span 1}.g2,.g3{grid-column:auto;grid-row:span 1}.g5{display:none}
   .quotes{grid-template-columns:1fr}
-  .quote:nth-child(n+2){display:none}
   .rating .big{font-size:120px}
   .map{min-height:340px}
   .final .mega{font-size:19vw}
