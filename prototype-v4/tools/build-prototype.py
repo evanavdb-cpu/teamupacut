@@ -38,7 +38,7 @@ INTRO_CTA_SHORT="Intro pack"
 # them here only, then re-run. 12-month prices are lower weekly than 6-month
 # prices; the site says "save more on a longer plan", never "contract".
 MEMBERSHIPS={
- "2x":{"label":"2× a week","classes":"2 classes a week","12":"31.99","6":"36.99"},
+ "2x":{"label":"2× weekly","classes":"2 classes weekly","12":"31.99","6":"36.99"},
  "unl":{"label":"Unlimited","classes":"Every class on the timetable","12":"41.99","6":"46.99"},
 }
 FROM_WEEK=MEMBERSHIPS["2x"]["12"]
@@ -57,7 +57,7 @@ def cost_answer():
     m2,mu=MEMBERSHIPS["2x"],MEMBERSHIPS["unl"]
     return (f"A casual class is ${CASUAL['price']} (valid 1 week). The introduction pack is 3 classes for ${INTRO['price']} (valid 1 year). "
             f"A 10 class pass is ${TEN['price']} (valid 3 months): one class on us, versus paying casual. "
-            f"Memberships are ${m2['12']} weekly for 2× a week on 12 months, or ${mu['12']} weekly for unlimited on 12 months. Save more on a longer plan.")
+            f"Memberships are ${m2['12']} weekly for {m2['label']} on 12 months, or ${mu['12']} weekly for unlimited on 12 months. Save more on a longer plan.")
 FAQ=[
  ("Do I need boxing experience?","No. Every level is welcome, from beginners to fighters. Beginners train in the same room as everyone else. Your coach shows you what to do from the first bell."),
  ("What does it cost?",cost_answer()),
@@ -176,7 +176,7 @@ def chooser(on_pricing=False):
   <div>
     <div class="q"><span class="label" id="q1">01 — How often?</span>
       <div class="seg" role="group" aria-labelledby="q1">
-        <button type="button" data-set="freq:2x" aria-pressed="true">2× a week<small>Two classes, every week</small></button>
+        <button type="button" data-set="freq:2x" aria-pressed="true">{MEMBERSHIPS["2x"]["label"]}<small>Two classes, every week</small></button>
         <button type="button" data-set="freq:unl" aria-pressed="false">Unlimited<small>Every class on the timetable</small></button>
       </div></div>
     <div class="q"><span class="label" id="q2">02 — How long?</span>
@@ -188,10 +188,10 @@ def chooser(on_pricing=False):
   <div class="result" aria-live="polite">
     <img class="crest-wm" src="assets/crest-256.png" width="256" height="256" alt="" loading="lazy">
     <div><span class="label">03 — Your membership</span>
-      <div class="result__name" data-plan-name style="margin-top:14px">2× a week · 12 months</div></div>
+      <div class="result__name" data-plan-name style="margin-top:14px">{MEMBERSHIPS["2x"]["label"]} · 12 months</div></div>
     <div class="result__price"><sup>$</sup><span data-price-d>{dollars}</span><span data-price-c>.{cents}</span><em>weekly</em></div>
     <ul>
-      <li><span>Classes</span><span data-plan-classes>2 classes a week</span></li>
+      <li><span>Classes</span><span data-plan-classes>{MEMBERSHIPS["2x"]["classes"]}</span></li>
       <li><span>Plan</span><span data-plan-term>12 months</span></li>
       <li><span>Price</span><span>Save more on a longer plan</span></li>
       <li><span>Pay</span><span>Checkout in Vibefam</span></li>
@@ -406,7 +406,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
   <div class="wrap">
     <div class="sec-head">
       <div><p class="label"><span class="r">R3</span> — Timetable</p><h2 class="h2" id="r3-h">This week<br>at Upacut.</h2></div>
-      <div class="sec-head__side"><p class="lede">Five classes a week. The red marker is the next one on.</p><a class="textlink" href="#book">Jump to live booking</a></div>
+      <div class="sec-head__side"><p class="lede">Five classes weekly. The red marker is the next one on.</p><a class="textlink" href="#book">Jump to live booking</a></div>
     </div>
     {timetable()}
     {embed("classes")}

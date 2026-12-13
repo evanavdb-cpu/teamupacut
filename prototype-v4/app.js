@@ -86,7 +86,7 @@
       ch.querySelector("[data-price-d]").textContent = bits[0];
       ch.querySelector("[data-price-c]").textContent = bits[1] ? "." + bits[1] : "";
       ch.querySelector("[data-plan-name]").textContent = v.name;
-      ch.querySelector("[data-plan-classes]").textContent = state.freq === "2x" ? "2 classes a week" : "Every class on the timetable";
+      ch.querySelector("[data-plan-classes]").textContent = state.freq === "2x" ? "2 classes weekly" : "Every class on the timetable";
       ch.querySelector("[data-plan-term]").textContent = state.term === "12" ? "12 months" : "6 months";
       ch.querySelectorAll("[data-set]").forEach(b => { const [key, val] = b.dataset.set.split(":"); b.setAttribute("aria-pressed", state[key] === val); });
     };
