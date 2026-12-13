@@ -23,4 +23,16 @@ The free-rein direction for teamupacut.com: a black-and-white world where only U
 From this folder: `python3 -m http.server 8080`, then open http://localhost:8080 (the Vibefam iframes need http, not file://).
 
 ## Placeholders to fill before launch
-[FACEBOOK URL] · Vibefam app store links (`APP_IOS` / `APP_ANDROID` in `tools/build-prototype.py`) · membership billing/terms/cancellation · Google Places browser key (`PLACES_KEY`, optional `PLACE_ID`, in `tools/build-prototype.py`; restrict it to teamupacut.com referrers, Maps JavaScript API and Places API (New)). With the key set, R6 loads the live Google rating and the top 4 highest-rated reviews in the browser. Without it, R6 shows the static 4.9 / 13 rating and the hand-picked reviews in `REVIEWS`. Google's terms forbid storing reviews, so they are never baked into the HTML. Using Places content also requires a privacy policy and terms page that reference Google's. Also check in Vibefam that the memberships are visible under "Recurring Packages" (on 1 Dec 2026 the public Packages tab only showed the $20 Casual Class).
+[FACEBOOK URL] · Vibefam app store links (`APP_IOS` / `APP_ANDROID` in `tools/build-prototype.py`) · recurring membership weekly prices, billing method and membership cancellation (`MEMBERSHIPS` in `tools/build-prototype.py`; the site does not state billing or membership cancellation until those are confirmed) · Web3Forms access key (steps below) · Google Places browser key (`PLACES_KEY`, optional `PLACE_ID`, in `tools/build-prototype.py`; restrict it to teamupacut.com referrers, Maps JavaScript API and Places API (New)). With the key set, R6 loads the live Google rating and the top 4 highest-rated reviews in the browser. Without it, R6 shows the static 4.9 / 13 rating and the hand-picked reviews in `REVIEWS`. Google's terms forbid storing reviews, so they are never baked into the HTML. The privacy policy references Google's Privacy Policy and Terms.
+
+## Enquiry form (Web3Forms)
+The contact block on the homepage posts to [Web3Forms](https://web3forms.com), a hosted form endpoint for static sites. Submissions are emailed to the address that created the access key. There is no server to run. To remove the form later, set `SHOW_ENQUIRY_FORM = False` in `tools/build-prototype.py` and regenerate.
+
+1. Open https://web3forms.com and enter **info@teamupacut.com**.
+2. Create the free access key. It arrives by email to that address.
+3. In `prototype-v4/tools/build-prototype.py`, replace `WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY"` with the key.
+4. If the Web3Forms dashboard has an allowed-domains setting, limit the key to `teamupacut.com`.
+5. From `prototype-v4/`, run `python3 tools/build-prototype.py`.
+6. Send a test enquiry and confirm it arrives at info@teamupacut.com.
+
+Until step 3, the form is on the page but a submit tells the visitor to email or call instead of posting a placeholder key. Spam protection is Web3Forms' `botcheck` honeypot plus their filter. The phone, email and Instagram sit beside the form.

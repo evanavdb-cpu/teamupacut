@@ -73,21 +73,18 @@
   });
   document.querySelectorAll(".nav ul a").forEach(a => a.addEventListener("click", () => { if (nav.classList.contains("is-open")) mb.click(); }));
 
-  // --- membership chooser ---
-  const PRICES = {
-    "2x|12": { p: "31.99", name: "2× a week · 12 months" },
-    "2x|6": { p: "36.99", name: "2× a week · 6 months" },
-    "unl|12": { p: "41.99", name: "Unlimited · 12 months" },
-    "unl|6": { p: "46.99", name: "Unlimited · 6 months" },
-  };
+  // --- membership chooser (prices are generated into #membership-data) ---
+  let PRICES = null;
+  const priceData = document.getElementById("membership-data");
+  if (priceData) { try { PRICES = JSON.parse(priceData.textContent); } catch (e) { PRICES = null; } }
   const state = { freq: "2x", term: "12" };
   const ch = document.querySelector("[data-chooser]");
-  if (ch) {
+  if (ch && PRICES) {
     const render = () => {
       const k = `${state.freq}|${state.term}`, v = PRICES[k];
-      const [dollars, cents] = v.p.split(".");
-      ch.querySelector("[data-price-d]").textContent = dollars;
-      ch.querySelector("[data-price-c]").textContent = "." + cents;
+      const bits = String(v.p).split(".");
+      ch.querySelector("[data-price-d]").textContent = bits[0];
+      ch.querySelector("[data-price-c]").textContent = bits[1] ? "." + bits[1] : "";
       ch.querySelector("[data-plan-name]").textContent = v.name;
       ch.querySelector("[data-plan-classes]").textContent = state.freq === "2x" ? "2 classes a week" : "Every class on the timetable";
       ch.querySelector("[data-plan-term]").textContent = state.term === "12" ? "12 months" : "6 months";
@@ -151,6 +148,76 @@
     };
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px 0px" });
     io.observe(rv);
+  }
+
+  // --- enquiry form (remove with SHOW_ENQUIRY_FORM in tools/build-prototype.py) ---
+  const enquiry = document.querySelector("[data-enquiry]");
+  if (enquiry) {
+    const status = enquiry.querySelector("[data-enquiry-status]");
+    const keyInput = enquiry.querySelector("[name=access_key]");
+    const PLACEHOLDER = "YOUR_ACCESS_KEY";
+    const setStatus = (kind, msg) => {
+      status.hidden = false;
+      status.dataset.state = kind;
+      status.textContent = msg;
+      status.focus();
+    };
+    const fieldError = (el, msg) => {
+      const err = document.getElementById(el.getAttribute("aria-describedby"));
+      if (err) err.textContent = msg || "";
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    enquiry.querySelectorAll("input, select, textarea").forEach(el => {
+      if (!el.dataset.invalid) return;
+      el.addEventListener("invalid", () => fieldError(el, el.dataset.invalid || el.validationMessage));
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true" && el.checkValidity()) fieldError(el, ""); });
+    });
+    enquiry.addEventListener("submit", async (e) => {
+      const bot = enquiry.querySelector("[name=botcheck]");
+      if (bot && bot.checked) {
+        e.preventDefault();
+        enquiry.reset();
+        setStatus("ok", "Sent. We'll reply by email.");
+        return;
+      }
+      const phone = enquiry.querySelector("[name=phone]");
+      const digits = phone.value.replace(/\D/g, "");
+      if (phone.value.trim() && digits.length < 8) {
+        e.preventDefault();
+        fieldError(phone, phone.dataset.invalid);
+        phone.focus();
+        return;
+      }
+      fieldError(phone, "");
+      if (!enquiry.checkValidity()) return;
+      e.preventDefault();
+      const key = (keyInput.value || "").trim();
+      if (!key || key === PLACEHOLDER) {
+        setStatus("err", "This form isn't switched on yet. Email info@teamupacut.com or call 0430 306 707.");
+        return;
+      }
+      const btn = enquiry.querySelector("[type=submit]");
+      const idle = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      try {
+        enquiry.querySelector("[name=from_name]").value = enquiry.querySelector("[name=name]").value.trim();
+        enquiry.querySelector("[name=subject]").value = "Upacut website enquiry: " + enquiry.querySelector("[name=enquiry_type]").value;
+        const res = await fetch(enquiry.action, { method: "POST", body: new FormData(enquiry), headers: { Accept: "application/json" } });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
+          enquiry.reset();
+          enquiry.querySelectorAll("[aria-invalid]").forEach(el => el.setAttribute("aria-invalid", "false"));
+          setStatus("ok", "Sent. We'll reply to the email you gave us.");
+          if (typeof window.gtag === "function") window.gtag("event", "enquiry_submit", { location: "enquire" });
+        } else setStatus("err", "That didn't send. Email info@teamupacut.com or call 0430 306 707.");
+      } catch (err) {
+        setStatus("err", "That didn't send. Email info@teamupacut.com or call 0430 306 707.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = idle;
+      }
+    });
   }
 
   // --- GA4 events (gtag is only present when PUBLIC_GA4_ID is set in production) ---
