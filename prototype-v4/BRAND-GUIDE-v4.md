@@ -8,7 +8,7 @@ v4 is the free-rein direction. v2 (Heritage) leaned on sepia and boxing history;
 - **Headline / H1:** Boxing. Keilor East. (two lines, "Keilor East" on line two; red square on the final full stop only)
 - **Kicker above it:** Upacut Boxing & Fitness · Since 1986.
 - **Secondary coach line (social/captions only):** "Hands up." Never as a headline.
-- **Proof line:** Coached group boxing for every level. Sixty minutes, five days a week, one room under the bulldog. Walk in for $20.
+- **Proof line:** One-hour classes for every level, from beginners to fighters. A welcoming room, 40 years strong. New here: 3 classes for $50.
 - **The bulldog:** the crest is the hero character. It's on the wall above the ring, on every bag and in the footer. It's how we tell the 1986 story without making the site a museum.
 
 ## 2. Signature devices (what makes v4 recognisable)
@@ -63,7 +63,7 @@ Section rhythm (home): black hero → red ticker → bone → black → white �
 ## 8. Conversion rules (non-negotiable)
 - **Book is always one tap away:** nav button (desktop), mobile dock (Next class + Call + Book), next-bell card, every timetable row, step CTA, final band.
 - **First-visit path is explicit:** R1 has four steps: Book, Park, Glove up, Box.
-- **Price is never hidden:** hero mentions $20; R2 spec table; R4 chooser + full table; FAQ.
+- **Price is never hidden:** hero leads new people to the $50 introduction pack; R2 spec table; R4 packs + chooser + table; FAQ. Book stays one tap away in the nav, the dock, the next-bell card and the timetable.
 - **Vibefam is the only checkout.** Classes widget at `/timetable#book` (also on home R3); packages widget at `/memberships-pricing#buy` (also on home R4). Each has a visible fallback link.
 
 ## 9. Motion
@@ -76,11 +76,11 @@ Section rhythm (home): black hero → red ticker → bone → black → white �
 Like a good coach between rounds: short, direct, warm. Facts first.
 - Do: "Boxing. Keilor East." · "Never boxed? Good. Start here." · "One room. Every level." · "Two questions. One price." · "See you today, 5:30 pm." · "Ask the regulars." · "Before you walk in."
 - Never: "old school". Also avoid: elite, transform, beast mode, smash it, no excuses, journey, grind, unleash.
-- Don't advertise anything that isn't live in Vibefam: no kids classes, personal training, women's-only classes, free trial or "no lock-in" until confirmed.
+- Don't advertise anything the gym doesn't sell: no free trial, kids memberships, personal training, women's-only classes, or a fighter membership. Don't say "no lock-in", "no contract", or "commitment". Flexibility is the class packs (casual $20, introduction 3 for $50, 10 classes $180). If a longer membership is cheaper per week, say "save more on a longer plan". "Every level, from beginners to fighters" describes who trains here, not a product.
 
 ## 11. Social carry-over
 - Post template: B&W photo with red kept, "BOXING. KEILOR EAST." or the class time in Archivo 900/62%, red dot after the last word.
 - Captions: "Today 5:30 pm. Hands up." · "Never boxed? Good. Walk in for $20." · "The bulldog's been watching since 1986."
 
 ## 12. Placeholders to confirm
-[FACEBOOK URL] · Vibefam app store links · membership billing, terms and cancellation · Google Places browser key (live rating + top reviews in R6) · whether a free first class exists in Vibefam (not mentioned anywhere until confirmed).
+[FACEBOOK URL] · recurring membership weekly prices (edit `MEMBERSHIPS` in `tools/build-prototype.py`; billing method and membership cancellation are not stated on the site until the owner confirms them) · Web3Forms access key (`WEB3FORMS_ACCESS_KEY`) · Google Places browser key (live rating + top reviews in R6). The legal entity is named only in the privacy policy. App Store and Google Play links are set (`APP_IOS` / `APP_ANDROID`).
