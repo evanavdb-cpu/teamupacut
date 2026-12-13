@@ -66,7 +66,7 @@ def faq_html():
 def faq_ld():
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ if "[" not in a]}
 _hi=max(float(m[t]) for m in MEMBERSHIPS.values() for t in ("12","6"))
-GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"+61 430 306 707","email":EMAIL,"foundingDate":"1986","priceRange":f"${CASUAL['price']}–{_hi:.2f}/week",
+GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"+61 430 306 707","email":EMAIL,"foundingDate":"1986","priceRange":f"${CASUAL['price']}–${_hi:.2f}/week",
  "address":{"@type":"PostalAddress","streetAddress":"Unit 7/22 Disney Ave","addressLocality":"Keilor East","addressRegion":"VIC","postalCode":"3033","addressCountry":"AU"},
  "geo":{"@type":"GeoCoordinates","latitude":-37.7328453,"longitude":144.8556985},
  "areaServed":["Keilor East","Niddrie","Airport West","Essendon","Avondale Heights"],
