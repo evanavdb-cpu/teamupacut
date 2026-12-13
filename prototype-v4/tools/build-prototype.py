@@ -2,6 +2,13 @@ import json, re
 ARR='<svg class="arr" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 VF_C="https://bookings.vibefam.com/upacutboxingandfitness/classes#widget"
 VF_P="https://bookings.vibefam.com/upacutboxingandfitness/packages"
+# Pack and membership buttons stay on our site and scroll to this embed.
+# Vibefam's packages widget has no public query to pre-select a pack (share
+# links are dashboard checkout URLs, not an embed parameter), so every pack
+# lands on the same embed. VF_P is only the fallback inside that embed.
+BUY="memberships-pricing.html#buy"
+def buy_href(on_pricing=False):
+    return "#buy" if on_pricing else BUY
 VF_ALLOW='allow="payment; fullscreen; clipboard-read; clipboard-write" allowfullscreen'
 MAPS="https://www.google.com/maps/place/Upacut+Boxing+and+Fitness/@-37.7328453,144.8556985,17z/data=!3m2!1e3!4b1!4m6!3m5!1s0x6ad65eb96937ffd9:0x31bdd211ae617eb5!8m2!3d-37.7328453!4d144.8556985!16s%2Fg%2F11dfhxqcgb"
 TEL="tel:+61430306707"
@@ -139,7 +146,7 @@ TT=[(1,"Mon","6:00–7:00 pm"),(2,"Tue","5:30–6:30 pm"),(3,"Wed","5:30–6:30 
 def timetable():
     rows=[]
     for d,name,t in TT:
-        if t: rows.append(f'<li data-day="{d}"><span class="day">{name}</span><span class="time">{t}</span><span class="what"><b>Group Boxing</b><span>All levels · 60 min · coached</span></span><span class="tag">Next up</span><a class="btn btn--sm btn--ghost tt-btn" href="{VF_C}" data-ga="book_click" data-loc="tt-{name}" aria-label="Book {name} {t} Group Boxing">Book</a></li>')
+        if t: rows.append(f'<li data-day="{d}"><span class="day">{name}</span><span class="time">{t}</span><span class="what"><b>Group Boxing</b><span>All levels · 60 min · coached</span></span><span class="tag">Next up</span><a class="btn btn--sm btn--ghost tt-btn" href="#book" data-ga="book_click" data-loc="tt-{name}" aria-label="Book {name} {t} Group Boxing">Book</a></li>')
         else: rows.append(f'<li class="rest" data-rest="{d}"><span class="day">{name}</span><span class="time">—</span><span class="what"><b>Rest day</b><span>No classes</span></span><span class="tag"></span><span></span></li>')
     return '<ol class="tt" aria-label="Weekly class timetable">'+"".join(rows)+'</ol>'
 
@@ -149,16 +156,17 @@ def membership_json():
         for term in ("12","6"):
             data[f"{key}|{term}"]={"p":m[term],"name":f"{m['label']} · {term} months","classes":m["classes"],"term":f"{term} months"}
     return json.dumps(data,ensure_ascii=False)
-def packs_html():
+def packs_html(on_pricing=False):
+    href=buy_href(on_pricing)
     cards=[]
     for p in PACKS:
         cls="pack pack--primary" if p["primary"] else "pack"
         kicker=("Start here · "+p["valid"]) if p["primary"] else p["valid"]
         btn="btn" if p["primary"] else "btn btn--black"
         ident=' id="intro"' if p["id"]=="intro" else ""
-        cards.append(f'<article class="{cls}"{ident}><p class="k">{kicker}</p><h3>{p["name"]}</h3><p class="pack__price"><span>$</span>{p["price"]}</p><p><strong>{p["classes"]}.</strong> {p["note"]}</p><a class="{btn}" href="{VF_P}" data-ga="book_click" data-loc="{p["loc"]}">{p["cta"]} {ARR}</a></article>')
+        cards.append(f'<article class="{cls}"{ident}><p class="k">{kicker}</p><h3>{p["name"]}</h3><p class="pack__price"><span>$</span>{p["price"]}</p><p><strong>{p["classes"]}.</strong> {p["note"]}</p><a class="{btn}" href="{href}" data-ga="book_click" data-loc="{p["loc"]}">{p["cta"]} {ARR}</a></article>')
     return '<div class="packs" id="packs">'+"".join(cards)+"</div>"
-def chooser():
+def chooser(on_pricing=False):
     dollars,cents=MEMBERSHIPS["2x"]["12"].split(".")
     return f'''<div class="chooser" data-chooser>
   <script type="application/json" id="membership-data">{membership_json()}</script>
@@ -185,7 +193,7 @@ def chooser():
       <li><span>Price</span><span>Save more on a longer plan</span></li>
       <li><span>Pay</span><span>Checkout in Vibefam</span></li>
     </ul>
-    <a class="btn" href="#buy" data-ga="book_click" data-loc="chooser">Get this membership {ARR}</a>
+    <a class="btn" href="{buy_href(on_pricing)}" data-ga="book_click" data-loc="chooser">Get this membership {ARR}</a>
   </div>
 </div>'''
 def price_table():
@@ -195,11 +203,11 @@ def price_table():
   <thead><tr><th scope="col">Plan</th><th scope="col">12 months</th><th scope="col">6 months</th></tr></thead>
   <tbody>{rows}</tbody>
 </table>'''
-def pricing_block():
+def pricing_block(on_pricing=False):
     ask='<p class="ask">Questions about a plan? <a href="index.html#enquire">Send an enquiry</a>.</p>' if SHOW_ENQUIRY_FORM else ""
-    return f'''{packs_html()}
+    return f'''{packs_html(on_pricing)}
     <div class="member-head"><h3 class="h3">Memberships</h3><p>Train every week? Save more on a longer plan. The figure is the weekly price.</p></div>
-    {chooser()}
+    {chooser(on_pricing)}
     {price_table()}
     {ask}'''
 def enquiry_block():
@@ -241,16 +249,17 @@ def app_links():
     if not links: return ""
     items="".join(f'<li><a href="{u}" rel="noopener" target="_blank" data-ga="app_click" data-loc="footer-{k}">{l}</a></li>' for u,l,k in links)
     return f'<p class="label" style="margin-top:24px">Book in the Vibefam app</p><ul style="margin-top:8px">{items}</ul>'
-def footer(prefix=""):
+def footer(prefix="", on_pricing=False):
     p=prefix
     contact=f"{p}index.html#enquire" if SHOW_ENQUIRY_FORM else f"{p}index.html#find-us"
+    buy=buy_href(on_pricing)
     return f'''<section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <span class="label" style="color:#fff">The next bell</span>
     <h2 class="mega" id="final-h" style="margin-top:18px">See you <b data-next-day>Tuesday, 5:30 pm</b></h2>
     <div class="final__row">
       <p>One-hour classes, every level welcome. New here? Three classes for ${INTRO['price']}, valid for a year.</p>
-      <div class="final__actions"><a class="btn btn--black" href="{VF_P}" data-ga="book_click" data-loc="final-intro">3 for ${INTRO['price']} {ARR}</a><a class="textlink" href="{p}timetable.html#book" data-ga="book_click" data-loc="final">Book a class</a></div>
+      <div class="final__actions"><a class="btn btn--black" href="{buy}" data-ga="book_click" data-loc="final-intro">3 for ${INTRO['price']} {ARR}</a><a class="textlink" href="{p}timetable.html#book" data-ga="book_click" data-loc="final">Book a class</a></div>
     </div>
   </div>
 </section>
@@ -273,7 +282,7 @@ def footer(prefix=""):
 <div class="dock" role="region" aria-label="Quick booking">
   <div class="dock__next">Next class<b data-next-when>Tuesday 5:30 pm</b></div>
   <a class="call" href="{TEL}" data-ga="call_click" data-loc="dock" aria-label="Call Upacut"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
-  <a class="btn" href="{p}timetable.html#book" data-ga="book_click" data-loc="dock">Book {ARR}</a>
+  <a class="btn" href="{buy}" data-ga="book_click" data-loc="dock">3 for ${INTRO['price']} {ARR}</a>
 </div>
 <script src="app.js" defer></script>
 <script src="https://bookings.vibefam.com/widget-embed.js" defer></script>
@@ -298,11 +307,11 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
       <div class="hero__copy">
         <p>One-hour classes for every level, from beginners to fighters. A welcoming room, <span data-years>40</span> years strong.</p>
         <div class="hero__ctas">
-          <a class="btn" href="{VF_P}" data-ga="book_click" data-loc="hero-intro">3 for ${INTRO['price']} {ARR}</a>
+          <a class="btn" href="{BUY}" data-ga="book_click" data-loc="hero-intro">3 for ${INTRO['price']} {ARR}</a>
           <a class="btn btn--ghost" href="timetable.html#book" data-ga="book_click" data-loc="hero">Book a class</a>
         </div>
       </div>
-      <a class="bell" href="{VF_C}" data-ga="book_click" data-loc="hero-bell" aria-label="Book the next class">
+      <a class="bell" href="#book" data-ga="book_click" data-loc="hero-bell" aria-label="Book the next class">
         <span class="bell__label"><span>Next class · Group Boxing</span><span>All levels</span></span>
         <span class="bell__when" data-next-when>Tuesday 5:30 pm</span>
         <span class="bell__clock"><span data-next-clock>00:00:00</span><small data-next-clock-label>until the bell</small></span>
@@ -326,7 +335,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
       <div class="step rise"><span class="n">03</span><div><h3>Glove up</h3><p>Wear comfortable training gear, bring water. No gloves? Borrow a pair from us.</p></div></div>
       <div class="step rise"><span class="n">04</span><div><h3>Box</h3><p>Sixty minutes, coached from the first bell to the last. Every level trains in the same room.</p></div></div>
     </div>
-    <div class="steps-cta"><a class="btn" href="{VF_P}" data-ga="book_click" data-loc="r1-intro">3 for ${INTRO['price']} {ARR}</a><span class="label muted">or a casual class for ${CASUAL['price']}</span></div>
+    <div class="steps-cta"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="r1-intro">3 for ${INTRO['price']} {ARR}</a><span class="label muted">or a casual class for ${CASUAL['price']}</span></div>
   </div>
 </section>
 
@@ -428,7 +437,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
         <li><span>Email</span><span><a href="mailto:{EMAIL}" data-ga="email_click" data-loc="find">{EMAIL}</a></span></li>
         <li><span>Instagram</span><span><a href="{IG}" target="_blank" rel="noopener">@upacutboxing</a></span></li>
       </ul>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{VF_P}" data-ga="book_click" data-loc="find-intro">3 for ${INTRO['price']} {ARR}</a><a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">Directions</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="find-intro">3 for ${INTRO['price']} {ARR}</a><a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">Directions</a></div>
     </div>
     <div class="map"><iframe title="Map to Upacut Boxing &amp; Fitness, Unit 7/22 Disney Ave, Keilor East" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Upacut+Boxing+and+Fitness,+Unit+7%2F22+Disney+Ave,+Keilor+East+VIC+3033&amp;z=16&amp;output=embed"></iframe></div>
   </div>
@@ -458,8 +467,8 @@ tt = head("Boxing Classes Keilor East | Timetable &amp; Booking | Upacut",
     <p class="label"><span class="r">Timetable</span> — Group Boxing · all levels · 60 min</p>
     <h1 class="h2" style="margin-top:24px;font-size:clamp(64px,11vw,190px)">Boxing classes<br>in Keilor East.</h1>
     <div class="hero__row" style="margin-top:48px">
-      <p class="lede" style="color:#e2dfd8">Book below in Vibefam. Cancel up to 1 hour before. New here? <a href="{VF_P}" data-ga="book_click" data-loc="tt-intro">3 classes for ${INTRO['price']}</a>. A casual class is ${CASUAL['price']}.</p>
-      <a class="bell" href="{VF_C}" data-ga="book_click" data-loc="tt-bell" aria-label="Book the next class">
+      <p class="lede" style="color:#e2dfd8">Book below in Vibefam. Cancel up to 1 hour before. New here? <a href="{BUY}" data-ga="book_click" data-loc="tt-intro">3 classes for ${INTRO['price']}</a>. A casual class is ${CASUAL['price']}.</p>
+      <a class="bell" href="#book" data-ga="book_click" data-loc="tt-bell" aria-label="Book the next class">
         <span class="bell__label"><span>Next class · Group Boxing</span><span>All levels</span></span>
         <span class="bell__when" data-next-when>Tuesday 5:30 pm</span>
         <span class="bell__clock"><span data-next-clock>00:00:00</span><small data-next-clock-label>until the bell</small></span>
@@ -489,12 +498,12 @@ mp = head("Class Packs &amp; Memberships Keilor East | Upacut",
     <p class="label" style="color:#fff">Class packs and memberships</p>
     <h1 class="h2" style="margin:24px 0 28px;font-size:clamp(56px,8vw,140px)">Three for ${INTRO['price']}<br>in Keilor East.</h1>
     <p class="lede" style="margin-bottom:48px">The introduction pack is the way in: 3 one-hour classes, valid for a year.</p>
-    {pricing_block()}
+    {pricing_block(on_pricing=True)}
     <div style="margin-top:64px">{embed("packages",h=900,hm=1100)}</div>
   </div>
 </section>
 </main>
-''' + footer()
+''' + footer(on_pricing=True)
 open("memberships-pricing.html","w").write(mp)
 
 # ================= PRIVACY =================
