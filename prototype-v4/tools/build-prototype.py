@@ -31,8 +31,11 @@ PACKS=[
  {"id":"casual","name":"Casual Class","price":"20","classes":"1 class","valid":"Valid 1 week","note":"One class, when you want it.","cta":"Buy a casual class","primary":False,"loc":"pack-casual"},
 ]
 INTRO,TEN,CASUAL=PACKS
+# Roomier buttons keep the price. The dock is too narrow, so it says Intro pack.
+INTRO_CTA=f"Intro pack ${INTRO['price']}"
+INTRO_CTA_SHORT="Intro pack"
 # Recurring memberships, weekly prices. Not yet confirmed by the owner — change
-# them here only, then re-run. 12-month prices are lower per week than 6-month
+# them here only, then re-run. 12-month prices are lower weekly than 6-month
 # prices; the site says "save more on a longer plan", never "contract".
 MEMBERSHIPS={
  "2x":{"label":"2× a week","classes":"2 classes a week","12":"31.99","6":"36.99"},
@@ -54,7 +57,7 @@ def cost_answer():
     m2,mu=MEMBERSHIPS["2x"],MEMBERSHIPS["unl"]
     return (f"A casual class is ${CASUAL['price']} (valid 1 week). The introduction pack is 3 classes for ${INTRO['price']} (valid 1 year). "
             f"A 10 class pass is ${TEN['price']} (valid 3 months): one class on us, versus paying casual. "
-            f"Memberships are ${m2['12']} a week for 2× a week on 12 months, or ${mu['12']} a week for unlimited on 12 months. Save more on a longer plan.")
+            f"Memberships are ${m2['12']} weekly for 2× a week on 12 months, or ${mu['12']} weekly for unlimited on 12 months. Save more on a longer plan.")
 FAQ=[
  ("Do I need boxing experience?","No. Every level is welcome, from beginners to fighters. Beginners train in the same room as everyone else. Your coach shows you what to do from the first bell."),
  ("What does it cost?",cost_answer()),
@@ -73,7 +76,7 @@ def faq_html():
 def faq_ld():
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ if "[" not in a]}
 _hi=max(float(m[t]) for m in MEMBERSHIPS.values() for t in ("12","6"))
-GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"+61 430 306 707","email":EMAIL,"foundingDate":"1986","priceRange":f"${CASUAL['price']}–${_hi:.2f}/week",
+GYM={"@context":"https://schema.org","@type":"ExerciseGym","@id":"https://teamupacut.com/#gym","name":"Upacut Boxing & Fitness","url":"https://teamupacut.com/","logo":"https://teamupacut.com/assets/crest.png","image":"https://teamupacut.com/assets/og-image.jpg","telephone":"+61 430 306 707","email":EMAIL,"foundingDate":"1986","priceRange":f"${CASUAL['price']}–${_hi:.2f} weekly",
  "address":{"@type":"PostalAddress","streetAddress":"Unit 7/22 Disney Ave","addressLocality":"Keilor East","addressRegion":"VIC","postalCode":"3033","addressCountry":"AU"},
  "geo":{"@type":"GeoCoordinates","latitude":-37.7328453,"longitude":144.8556985},
  "areaServed":["Keilor East","Niddrie","Airport West","Essendon","Avondale Heights"],
@@ -186,7 +189,7 @@ def chooser(on_pricing=False):
     <img class="crest-wm" src="assets/crest-256.png" width="256" height="256" alt="" loading="lazy">
     <div><span class="label">03 — Your membership</span>
       <div class="result__name" data-plan-name style="margin-top:14px">2× a week · 12 months</div></div>
-    <div class="result__price"><sup>$</sup><span data-price-d>{dollars}</span><span data-price-c>.{cents}</span><em>per<br>week</em></div>
+    <div class="result__price"><sup>$</sup><span data-price-d>{dollars}</span><span data-price-c>.{cents}</span><em>weekly</em></div>
     <ul>
       <li><span>Classes</span><span data-plan-classes>2 classes a week</span></li>
       <li><span>Plan</span><span data-plan-term>12 months</span></li>
@@ -199,7 +202,7 @@ def chooser(on_pricing=False):
 def price_table():
     rows="".join(f'<tr><th scope="row">{m["label"]}</th><td>${m["12"]}</td><td>${m["6"]}</td></tr>' for m in MEMBERSHIPS.values())
     return f'''<table class="prices">
-  <caption class="label" style="color:#fff">Memberships, per week. Save more on a longer plan.</caption>
+  <caption class="label" style="color:#fff">Memberships, weekly. Save more on a longer plan.</caption>
   <thead><tr><th scope="col">Plan</th><th scope="col">12 months</th><th scope="col">6 months</th></tr></thead>
   <tbody>{rows}</tbody>
 </table>'''
@@ -297,7 +300,7 @@ def footer(prefix="", on_pricing=False):
     <h2 class="mega" id="final-h" style="margin-top:18px">See you <b data-next-day>Tuesday, 5:30 pm</b></h2>
     <div class="final__row">
       <p>One-hour classes, every level welcome. New here? Three classes for ${INTRO['price']}, valid for a year.</p>
-      <div class="final__actions"><a class="btn btn--black" href="{buy}" data-ga="book_click" data-loc="final-intro">3 for ${INTRO['price']} {ARR}</a><a class="textlink" href="{p}timetable.html#book" data-ga="book_click" data-loc="final">Book a class</a></div>
+      <div class="final__actions"><a class="btn btn--black" href="{buy}" data-ga="book_click" data-loc="final-intro">{INTRO_CTA} {ARR}</a><a class="textlink" href="{p}timetable.html#book" data-ga="book_click" data-loc="final">Book a class</a></div>
     </div>
   </div>
 </section>
@@ -321,7 +324,7 @@ def footer(prefix="", on_pricing=False):
 <div class="dock" role="region" aria-label="Quick booking">
   <div class="dock__next">Next class<b data-next-when>Tuesday 5:30 pm</b></div>
   <a class="call" href="{TEL}" data-ga="call_click" data-loc="dock" aria-label="Call Upacut"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
-  <a class="btn" href="{buy}" data-ga="book_click" data-loc="dock">3 for ${INTRO['price']} {ARR}</a>
+  <a class="btn" href="{buy}" data-ga="book_click" data-loc="dock">{INTRO_CTA_SHORT} {ARR}</a>
 </div>
 <script src="app.js" defer></script>
 <script src="https://bookings.vibefam.com/widget-embed.js" defer></script>
@@ -346,7 +349,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
       <div class="hero__copy">
         <p>One-hour classes for every level, from beginners to fighters. A welcoming room, <span data-years>40</span> years strong.</p>
         <div class="hero__ctas">
-          <a class="btn" href="{BUY}" data-ga="book_click" data-loc="hero-intro">3 for ${INTRO['price']} {ARR}</a>
+          <a class="btn" href="{BUY}" data-ga="book_click" data-loc="hero-intro">{INTRO_CTA} {ARR}</a>
           <a class="btn btn--ghost" href="timetable.html#book" data-ga="book_click" data-loc="hero">Book a class</a>
         </div>
       </div>
@@ -360,7 +363,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__track">''' + "".join(f"<span>{t}</span>" for t in ["Group boxing","Every level","60 minutes",f"Intro 3 for ${INTRO['price']}",f"Casual ${CASUAL['price']}","Welcoming room","Since 1986","Keilor East","Niddrie","Airport West","Essendon","Avondale Heights"]*2) + f'''</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker__track">''' + "".join(f"<span>{t}</span>" for t in ["Group boxing","Every level","60 minutes",INTRO_CTA,f"Casual ${CASUAL['price']}","Welcoming room","Since 1986","Keilor East","Niddrie","Airport West","Essendon","Avondale Heights"]*2) + f'''</div></div>
 
 <section class="sec sec--bone" id="first-class" aria-labelledby="r1-h">
   <div class="wrap">
@@ -374,7 +377,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
       <div class="step rise"><span class="n">03</span><div><h3>Glove up</h3><p>Wear comfortable training gear, bring water. No gloves? Borrow a pair from us.</p></div></div>
       <div class="step rise"><span class="n">04</span><div><h3>Box</h3><p>Sixty minutes, coached from the first bell to the last. Every level trains in the same room.</p></div></div>
     </div>
-    <div class="steps-cta"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="r1-intro">3 for ${INTRO['price']} {ARR}</a><span class="label muted">or a casual class for ${CASUAL['price']}</span></div>
+    <div class="steps-cta"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="r1-intro">{INTRO_CTA} {ARR}</a><span class="label muted">or a casual class for ${CASUAL['price']}</span></div>
   </div>
 </section>
 
@@ -391,7 +394,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
         <tr><th scope="row">Level</th><td>All levels — no experience needed</td></tr>
         <tr><th scope="row">Days</th><td>Mon · Tue · Wed · Thu · Sat</td></tr>
         <tr><th scope="row">Inside</th><td>Full-size ring, rows of heavy bags, pads, weighted equipment, strength and conditioning, cardio</td></tr>
-        <tr><th scope="row">Cost</th><td>Casual ${CASUAL['price']} · 3 classes ${INTRO['price']} · 10 classes ${TEN['price']} · memberships from ${FROM_WEEK}/week</td></tr>
+        <tr><th scope="row">Cost</th><td>Casual ${CASUAL['price']} · 3 classes ${INTRO['price']} · 10 classes ${TEN['price']} · memberships from ${FROM_WEEK} weekly</td></tr>
         <tr><th scope="row">Parking</th><td>Free, front and rear</td></tr>
       </table>
       <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#timetable" data-ga="book_click" data-loc="r2">See this week {ARR}</a></div>
@@ -478,7 +481,7 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
         <li><span>Email</span><span><a href="mailto:{EMAIL}" data-ga="email_click" data-loc="find">{EMAIL}</a></span></li>
         <li><span>Instagram</span><span><a href="{IG}" target="_blank" rel="noopener">@upacutboxing</a></span></li>
       </ul>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="find-intro">3 for ${INTRO['price']} {ARR}</a><a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">Directions</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{BUY}" data-ga="book_click" data-loc="find-intro">{INTRO_CTA} {ARR}</a><a class="btn btn--ghost" href="{MAPS}" target="_blank" rel="noopener">Directions</a></div>
     </div>
     <div class="map"><iframe title="Map to Upacut Boxing &amp; Fitness, Unit 7/22 Disney Ave, Keilor East" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Upacut+Boxing+and+Fitness,+Unit+7%2F22+Disney+Ave,+Keilor+East+VIC+3033&amp;z=16&amp;output=embed"></iframe></div>
   </div>
@@ -532,7 +535,7 @@ open("timetable.html","w").write(tt)
 
 # ================= MEMBERSHIPS =================
 mp = head("Class Packs &amp; Memberships Keilor East | Upacut",
- f"New to Upacut? 3 classes for ${INTRO['price']}, valid 1 year. Casual class ${CASUAL['price']}. 10 classes ${TEN['price']}. Memberships from ${FROM_WEEK} a week in Keilor East.",
+ f"New to Upacut? 3 classes for ${INTRO['price']}, valid 1 year. Casual class ${CASUAL['price']}. 10 classes ${TEN['price']}. Memberships from ${FROM_WEEK} weekly in Keilor East.",
  "/memberships-pricing") + nav() + f'''
 <main id="main">
 <section class="sec sec--red" style="padding-top:180px">
