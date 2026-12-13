@@ -201,8 +201,6 @@
       btn.disabled = true;
       btn.textContent = "Sending…";
       try {
-        enquiry.querySelector("[name=from_name]").value = enquiry.querySelector("[name=name]").value.trim();
-        enquiry.querySelector("[name=subject]").value = "Upacut website enquiry: " + enquiry.querySelector("[name=enquiry_type]").value;
         const res = await fetch(enquiry.action, { method: "POST", body: new FormData(enquiry), headers: { Accept: "application/json" } });
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.success) {

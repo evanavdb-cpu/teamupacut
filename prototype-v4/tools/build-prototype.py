@@ -19,9 +19,9 @@ APP_IOS="https://apps.apple.com/au/app/upacut/id6796833859"
 APP_ANDROID="https://play.google.com/store/apps/details?id=com.vibefam.upacutboxingfitness"
 # Enquiry form (Web3Forms). Emails land in the inbox that created the key — use
 # info@teamupacut.com. Set SHOW_ENQUIRY_FORM = False and re-run to remove the form.
-# Setup: https://web3forms.com → enter that email → paste the access key below.
+# Public client-side key (Web3Forms). Submissions email info@teamupacut.com.
 SHOW_ENQUIRY_FORM=True
-WEB3FORMS_ACCESS_KEY="YOUR_ACCESS_KEY"
+WEB3FORMS_ACCESS_KEY="14b19169-dd53-41c1-96cd-29e6eb431a2b"
 WEB3FORMS_ENDPOINT="https://api.web3forms.com/submit"
 # Class packs sold in Vibefam (packages page). The introduction pack is the
 # primary call to action for new people. Edit prices here only.
@@ -229,7 +229,7 @@ def enquiry_block():
   </div>
   <form class="enquiry" data-enquiry action="{WEB3FORMS_ENDPOINT}" method="POST" aria-labelledby="enquire-h">
     <input type="hidden" name="access_key" value="{WEB3FORMS_ACCESS_KEY}">
-    <input type="hidden" name="subject" value="Upacut website enquiry">
+    <input type="hidden" name="subject" value="New website enquiry - Upacut">
     <input type="hidden" name="from_name" value="Upacut website">
     <div class="enquiry__hp"><label for="enquiry-bot">Leave this blank</label><input id="enquiry-bot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     <div class="field"><label for="enquiry-name">Name</label><input id="enquiry-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" data-invalid="Enter your name." aria-describedby="enquiry-name-err"><p class="field__error" id="enquiry-name-err"></p></div>
