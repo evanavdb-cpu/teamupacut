@@ -15,8 +15,8 @@ TEL="tel:+61430306707"
 PHONE="0430 306 707"
 EMAIL="info@teamupacut.com"
 IG="https://www.instagram.com/upacutboxing/"
-APP_IOS=""  # Vibefam app: App Store URL (badge hidden while empty)
-APP_ANDROID=""  # Vibefam app: Google Play URL (badge hidden while empty)
+APP_IOS="https://apps.apple.com/au/app/upacut/id6796833859"
+APP_ANDROID="https://play.google.com/store/apps/details?id=com.vibefam.upacutboxingfitness"
 # Enquiry form (Web3Forms). Emails land in the inbox that created the key — use
 # info@teamupacut.com. Set SHOW_ENQUIRY_FORM = False and re-run to remove the form.
 # Setup: https://web3forms.com → enter that email → paste the access key below.
@@ -244,15 +244,53 @@ def reviews_html():
     from html import escape
     def who(n,u): return f'<a class="rv-name" href="{u}" target="_blank" rel="noopener">{escape(n)}</a>' if u else f'<span class="rv-name">{escape(n)}</span>'
     return "\n".join(f'<figure class="quote" style="margin:0"><span class="q-mark" aria-hidden="true">\u201c</span><blockquote class="rv-text">{escape(t)}</blockquote><footer class="rv-by"><div>{who(n,u)}<span class="label muted">{escape(src)}</span></div></footer></figure>' for n,u,t,src in REVIEWS)
+def store_badges(loc):
+    # Official artwork, unmodified. Apple's preferred black badge comes first
+    # whenever another store badge is in the same layout.
+    parts=[]
+    if APP_IOS:
+        parts.append(
+            f'<a class="store-badge store-badge--apple" href="{APP_IOS}" target="_blank" rel="noopener" '
+            f'aria-label="Download on the App Store (opens in a new tab)" data-ga="app_click" data-loc="{loc}-ios">'
+            f'<img src="assets/app-store-badge.svg" width="132" height="44" alt="Download on the App Store"></a>'
+        )
+    if APP_ANDROID:
+        parts.append(
+            f'<a class="store-badge store-badge--play" href="{APP_ANDROID}" target="_blank" rel="noopener" '
+            f'aria-label="Get it on Google Play (opens in a new tab)" data-ga="app_click" data-loc="{loc}-android">'
+            f'<img src="assets/google-play-badge.png" width="171" height="66" alt="Get it on Google Play"></a>'
+        )
+    if not parts: return ""
+    return f'<div class="store-badges">{"".join(parts)}</div>'
 def app_links():
-    links=[(u,l,k) for u,l,k in ((APP_IOS,"App Store","ios"),(APP_ANDROID,"Google Play","android")) if u]
-    if not links: return ""
-    items="".join(f'<li><a href="{u}" rel="noopener" target="_blank" data-ga="app_click" data-loc="footer-{k}">{l}</a></li>' for u,l,k in links)
-    return f'<p class="label" style="margin-top:24px">Book in the Vibefam app</p><ul style="margin-top:8px">{items}</ul>'
+    badges=store_badges("footer")
+    if not badges: return ""
+    return f'<h2>Download our app</h2><div class="foot__badges">{badges}</div>'
+def app_section(loc):
+    badges=store_badges(loc)
+    if not badges: return ""
+    return f'''<section class="sec sec--bone app-band" id="get-the-app" aria-labelledby="app-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="label"><span class="r">App</span> — Book, cancel, track</p>
+        <h2 class="h2" id="app-h">Get the<br>app.</h2>
+      </div>
+      <div class="sec-head__side">
+        <p class="lede">Book a class, cancel up to an hour before, and keep track of your training. The Upacut app, on iPhone and Android.</p>
+        {badges}
+      </div>
+    </div>
+  </div>
+</section>
+'''
 def footer(prefix="", on_pricing=False):
     p=prefix
     contact=f"{p}index.html#enquire" if SHOW_ENQUIRY_FORM else f"{p}index.html#find-us"
     buy=buy_href(on_pricing)
+    tm=""
+    if APP_IOS or APP_ANDROID:
+        tm='<p class="foot__tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>'
     return f'''<section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <span class="label" style="color:#fff">The next bell</span>
@@ -277,6 +315,7 @@ def footer(prefix="", on_pricing=False):
     </div>
     <div class="foot__mark" aria-hidden="true">UPACUT</div>
     <div class="foot__legal"><span>© <span data-year>2026</span> Upacut Boxing &amp; Fitness</span><span>Bookings powered by Vibefam</span></div>
+    {tm}
   </div>
 </footer>
 <div class="dock" role="region" aria-label="Quick booking">
@@ -370,6 +409,8 @@ idx = head("Boxing Gym Keilor East | Upacut Boxing &amp; Fitness · Since 1986",
     {embed("classes")}
   </div>
 </section>
+
+{app_section("home")}
 
 <section class="sec sec--red" id="memberships" aria-labelledby="r4-h">
   <div class="wrap">
@@ -484,6 +525,7 @@ tt = head("Boxing Classes Keilor East | Timetable &amp; Booking | Upacut",
     {timetable()}
   </div>
 </section>
+{app_section("timetable")}
 </main>
 ''' + footer()
 open("timetable.html","w").write(tt)
@@ -502,6 +544,7 @@ mp = head("Class Packs &amp; Memberships Keilor East | Upacut",
     <div style="margin-top:64px">{embed("packages",h=900,hm=1100)}</div>
   </div>
 </section>
+{app_section("memberships")}
 </main>
 ''' + footer(on_pricing=True)
 open("memberships-pricing.html","w").write(mp)

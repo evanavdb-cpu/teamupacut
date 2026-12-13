@@ -83,4 +83,4 @@ Like a good coach between rounds: short, direct, warm. Facts first.
 - Captions: "Today 5:30 pm. Hands up." · "Never boxed? Good. Walk in for $20." · "The bulldog's been watching since 1986."
 
 ## 12. Placeholders to confirm
-[FACEBOOK URL] · Vibefam app store links · recurring membership weekly prices (edit `MEMBERSHIPS` in `tools/build-prototype.py`; billing method and membership cancellation are not stated on the site until the owner confirms them) · Web3Forms access key (`WEB3FORMS_ACCESS_KEY`) · Google Places browser key (live rating + top reviews in R6). The legal entity is named only in the privacy policy.
+[FACEBOOK URL] · recurring membership weekly prices (edit `MEMBERSHIPS` in `tools/build-prototype.py`; billing method and membership cancellation are not stated on the site until the owner confirms them) · Web3Forms access key (`WEB3FORMS_ACCESS_KEY`) · Google Places browser key (live rating + top reviews in R6). The legal entity is named only in the privacy policy. App Store and Google Play links are set (`APP_IOS` / `APP_ANDROID`).
