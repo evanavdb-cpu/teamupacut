@@ -32,7 +32,7 @@ The contact block on the homepage posts to [Web3Forms](https://web3forms.com), a
 
 1. Open https://web3forms.com and enter **info@teamupacut.com**.
 2. Create the free access key. It arrives by email to that address.
-3. In `prototype-v4/tools/build-prototype.py`, replace `WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY"` with the key.
+3. The access key is already set in `prototype-v4/tools/build-prototype.py` (`WEB3FORMS_ACCESS_KEY`). To rotate it, replace that value and regenerate.
 4. If the Web3Forms dashboard has an allowed-domains setting, limit the key to `teamupacut.com`.
 5. From `prototype-v4/`, run `python3 tools/build-prototype.py`.
 6. Send a test enquiry and confirm it arrives at info@teamupacut.com.

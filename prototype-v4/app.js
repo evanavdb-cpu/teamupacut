@@ -86,7 +86,7 @@
       ch.querySelector("[data-price-d]").textContent = bits[0];
       ch.querySelector("[data-price-c]").textContent = bits[1] ? "." + bits[1] : "";
       ch.querySelector("[data-plan-name]").textContent = v.name;
-      ch.querySelector("[data-plan-classes]").textContent = state.freq === "2x" ? "2 classes a week" : "Every class on the timetable";
+      ch.querySelector("[data-plan-classes]").textContent = state.freq === "2x" ? "2 classes weekly" : "Every class on the timetable";
       ch.querySelector("[data-plan-term]").textContent = state.term === "12" ? "12 months" : "6 months";
       ch.querySelectorAll("[data-set]").forEach(b => { const [key, val] = b.dataset.set.split(":"); b.setAttribute("aria-pressed", state[key] === val); });
     };
@@ -201,8 +201,6 @@
       btn.disabled = true;
       btn.textContent = "Sending…";
       try {
-        enquiry.querySelector("[name=from_name]").value = enquiry.querySelector("[name=name]").value.trim();
-        enquiry.querySelector("[name=subject]").value = "Upacut website enquiry: " + enquiry.querySelector("[name=enquiry_type]").value;
         const res = await fetch(enquiry.action, { method: "POST", body: new FormData(enquiry), headers: { Accept: "application/json" } });
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.success) {
